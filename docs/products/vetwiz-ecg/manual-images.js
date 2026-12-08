@@ -127,14 +127,12 @@ if (chapterContainer) {
         const inUsage = chapters[current] === usage;
         const previousPage = (inUsage && usageCards[usageIndex - 1]) || chapters[current - 1];
         const nextPage = (inUsage && usageCards[usageIndex + 1]) || chapters[current + 1];
-        const position = inUsage ? usageIndex + 1 : current + 1;
-        const total = inUsage ? usageCards.length : chapters.length;
-
+        // 사용방법 안의 카드를 넘겨도 페이지 번호는 전체 장(1~7) 기준으로 유지
         navigation.forEach(({ nav, previous, progress, next }) => {
             nav.setAttribute('aria-label', inUsage ? '사용방법 카드 이동' : '설명서 카드 이동');
             updateLink(previous, previousPage);
             updateLink(next, nextPage);
-            progress.textContent = position + ' / ' + total;
+            progress.textContent = (current + 1) + ' / ' + chapters.length;
         });
     };
 
@@ -148,7 +146,8 @@ if (chapterContainer) {
         const currentChapter = chapters[current];
         const previousChapter = chapterContainer.querySelector('.is-current-chapter');
         if (previousChapter && previousChapter !== currentChapter) {
-            const group = tocEntries.find(({ target }) => target === currentChapter)?.link.closest('.manual-toc-group');
+            // 목차에 장 자체 링크가 없어도(예: 사용방법) 그 장 안의 항목이 속한 목차 묶음은 열어 둠
+            const group = tocEntries.find(({ target }) => target && currentChapter.contains(target))?.link.closest('.manual-toc-group');
             toc.querySelectorAll('.manual-toc-group[open]').forEach((entry) => {
                 if (entry !== group) entry.open = false;
             });
