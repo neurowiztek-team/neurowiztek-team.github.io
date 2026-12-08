@@ -41,7 +41,7 @@
 
     /* ── 스크롤 스파이(현재 섹션 목차 강조) ──────────────── */
     var tocLinks = Array.prototype.slice.call(
-        document.querySelectorAll(".doc-toc a[href^='#']")
+        document.querySelectorAll(".doc-toc nav:not([data-scroll-toc]) a[href^='#']")
     );
     if (tocLinks.length && "IntersectionObserver" in window) {
         var linkById = {};
