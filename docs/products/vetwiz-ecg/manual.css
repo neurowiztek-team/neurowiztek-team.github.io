@@ -10,23 +10,6 @@
     margin-bottom: 6px;
 }
 
-/* Cover the recording indicator in the login account screenshot. */
-.login-account-image {
-    position: relative;
-}
-
-.login-account-image::after {
-    content: "";
-    position: absolute;
-    top: 1px;
-    left: 95.3%;
-    width: 2.6%;
-    aspect-ratio: 28 / 25;
-    background: #f2f2f2;
-    pointer-events: none;
-    print-color-adjust: exact;
-}
-
 @media screen {
     .figure-wide .doc-image,
     .app-shot {
@@ -714,12 +697,6 @@
     scroll-margin-top: calc(var(--header-height) + var(--space-md));
 }
 
-@media screen {
-    .settings-cards.is-paged > .settings-card:not(.is-current) {
-        display: none;
-    }
-
-}
 
 
 .document-manual .doc-section > :is(p, ul, ol.steps) {
@@ -776,80 +753,31 @@
     #usage .shot-slider-controls {
         display: none;
     }
+
+    /* 환경설정은 카드와 사진을 넘기지 않고 아래로 이어 붙인다. */
+    #settings-cards .shot-slider {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+        overflow: visible;
+        scroll-snap-type: none;
+        cursor: auto;
+        user-select: auto;
+    }
 }
 
 
-.settings-card-position {
-    display: grid;
-    gap: var(--space-xs);
-    margin: var(--space-lg) 0 0;
-    text-align: center;
-    color: var(--color-text-muted);
-    font-size: var(--font-size-small);
-}
 
-.settings-card-position strong {
-    color: var(--color-primary-dark);
-}
-
-.settings-card-navigation > button:not(:disabled) {
-    color: #fff;
-    background: var(--color-primary-dark);
-}
 
 #faq > h2 + .faq-pair {
     margin-top: calc(2 * var(--space-md));
 }
 
-.settings-card-hint {
-    margin: var(--space-xl) 0 0;
-    text-align: center;
-    color: var(--color-text-muted);
-    font-size: var(--font-size-small);
-}
 
-@media screen {
-    .settings-image-frame .app-shot {
-        padding: clamp(4px, 0.8vw, 8px);
-        background: #eef4fb;
-    }
-}
 
-.settings-image-frame {
-    position: relative;
-    display: flow-root;
-}
 
-.settings-card-navigation {
-    position: absolute;
-    z-index: 1;
-    inset-inline: 0;
-    inset-block-start: var(--settings-photo-center, 50%);
-    display: flex;
-    justify-content: space-between;
-    transform: translateY(-50%);
-    pointer-events: none;
-}
 
-.settings-card-navigation > button {
-    min-width: 44px;
-    min-height: 44px;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    line-height: 1;
-    font-size: 1.125rem;
-    background: var(--color-surface);
-    pointer-events: auto;
-}
 
-@media print {
-    .settings-card-navigation,
-    .settings-card-position,
-    .settings-card-hint {
-        display: none;
-    }
-}
 
 
 .faq-pair > h3 > span:first-child,
@@ -860,13 +788,7 @@
 }
 
 
-.settings-card-navigation > button:first-child {
-    transform: translateX(-50%);
-}
 
-.settings-card-navigation > button:last-child {
-    transform: translateX(50%);
-}
 
 
 .document-manual .doc-main > .doc-section > h2 + :is(p, ul) {

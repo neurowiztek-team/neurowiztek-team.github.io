@@ -1,4 +1,5 @@
-document.querySelectorAll('.shot-slider').forEach((slider) => {
+// 환경설정 카드 안의 사진은 슬라이드 없이 위아래로 이어 보여 준다.
+document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forEach((slider) => {
     const slides = Array.from(slider.children);
     const controls = document.createElement('div');
     controls.className = 'shot-slider-controls';
@@ -289,84 +290,4 @@ if (chapterContainer) {
 
     showChapter();
     window.addEventListener('hashchange', () => showChapter());
-}
-
-
-const settingsCards = document.getElementById('settings-cards');
-if (settingsCards) {
-    const cards = Array.from(settingsCards.children);
-    const imageFrames = cards.map((card) => {
-        const image = card.querySelector(':scope > :is(figure, .shot-slider)');
-        const frame = document.createElement('div');
-        frame.className = 'settings-image-frame';
-        image.before(frame);
-        frame.append(image);
-        return frame;
-    });
-    const controls = document.createElement('nav');
-    controls.className = 'settings-card-navigation';
-    controls.setAttribute('aria-label', '환경설정 카드 이동');
-
-    const previous = document.createElement('button');
-    previous.type = 'button';
-    previous.className = 'btn btn--outline';
-    previous.textContent = '←';
-    previous.setAttribute('aria-label', '이전 설정');
-    previous.setAttribute('aria-controls', settingsCards.id);
-
-    const next = document.createElement('button');
-    next.type = 'button';
-    next.className = 'btn btn--outline';
-    next.textContent = '→';
-    next.setAttribute('aria-label', '다음 설정');
-    next.setAttribute('aria-controls', settingsCards.id);
-
-    const guidance = document.createElement('p');
-    guidance.className = 'settings-card-position';
-
-    const position = document.createElement('strong');
-    position.setAttribute('role', 'status');
-
-    const hint = document.createElement('p');
-    hint.className = 'settings-card-hint';
-    hint.textContent = '※ 사진 양옆 화살표로 다른 설정 항목을 볼 수 있습니다.';
-    guidance.append(position);
-
-    let current = 0;
-    const alignArrows = () => {
-        const frame = imageFrames[current];
-        const photo = frame.querySelector('img').getBoundingClientRect();
-        if (!photo.height) return;
-
-        const center = photo.top + photo.height / 2 - frame.getBoundingClientRect().top;
-        controls.style.setProperty('--settings-photo-center', center + 'px');
-    };
-
-    const photoObserver = new ResizeObserver(alignArrows);
-    imageFrames.forEach((frame) => photoObserver.observe(frame.querySelector('img')));
-
-    const showCard = () => {
-        cards.forEach((card, index) => card.classList.toggle('is-current', index === current));
-        previous.disabled = current === 0;
-        next.disabled = current === cards.length - 1;
-        position.textContent = '설정 항목 ' + (current + 1) + ' / ' + cards.length;
-        imageFrames[current].append(controls);
-        imageFrames[current].before(hint);
-        imageFrames[current].after(guidance);
-        alignArrows();
-    };
-
-    const move = (direction) => {
-        current += direction;
-        showCard();
-        const nextFocus = direction > 0 ? (next.disabled ? previous : next) : (previous.disabled ? next : previous);
-        nextFocus.focus({ preventScroll: true });
-        nextFocus.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    };
-
-    controls.append(previous, next);
-    previous.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-    settingsCards.classList.add('is-paged');
-    showCard();
 }
