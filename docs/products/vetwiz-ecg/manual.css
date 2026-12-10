@@ -30,22 +30,6 @@
         max-width: 100%;
     }
 
-    .quick-start-power-photo {
-        aspect-ratio: 690 / 423;
-        display: grid;
-        place-items: center;
-        isolation: isolate;
-        background: #eef5ff;
-    }
-
-    .quick-start-power-photo > img {
-        display: block;
-        width: 60%;
-        height: auto;
-        mix-blend-mode: multiply;
-        mask-image: linear-gradient(to right, transparent, #000 8%, #000 94%, transparent);
-    }
-
     .shot-slider:has(.app-shot-landscape) {
         width: 100%;
     }
@@ -309,37 +293,6 @@ figure.product-overview-image {
 #quick-start h3[id] {
     scroll-margin-top: calc(var(--header-height) + var(--space-md));
 }
-
-.component-icon {
-    position: relative;
-}
-
-.component-icon--peg::before {
-    content: "";
-    width: 10px;
-    height: 20px;
-    background: #9a5b25;
-    clip-path: polygon(0 0, 42% 0, 50% 20%, 58% 0, 100% 0, 86% 47%, 100% 100%, 59% 100%, 50% 60%, 41% 100%, 0 100%, 14% 47%);
-    transform: rotate(28deg);
-}
-
-.component-icon--peg::after {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 3px;
-    background: #475569;
-    transform: rotate(28deg);
-}
-
-.component-icon--medical::before {
-    content: "";
-    width: 18px;
-    height: 18px;
-    background: #168344;
-    clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%);
-}
-
 
 #overview > ul,
 #overview > #features,
@@ -819,4 +772,120 @@ figure.product-overview-image {
 
 .report-example-slider figure > img {
     width: min(100%, 427px);
+}
+
+#setup > p:first-of-type {
+    text-align: center;
+}
+
+#login-subscription .subscription-notice {
+    margin-block: 1.5rem;
+    color: #a31427;
+    font-size: .9em;
+}
+
+#login-subscription .subscription-notice .notice__title {
+    color: inherit;
+}
+
+figure.power-demo {
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: #eef5ff;
+}
+
+.power-demo__screen {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.power-demo__camera {
+    transform-origin: 0 0;
+    transform: translate(190px, -55px) scale(.74);
+    transition: transform .7s ease-in-out;
+}
+
+.power-demo:is([data-stage="2"], [data-stage="3"]) .power-demo__camera {
+    transform: translate(-1210px, -885px) scale(1.7);
+}
+
+.power-demo[data-stage="4"] .power-demo__camera {
+    transform: translate(-125px, -220px) scale(1.08);
+}
+
+.power-demo__switch,
+.power-demo__direction,
+.power-demo__led {
+    opacity: 0;
+}
+
+.power-demo:is([data-stage="3"], [data-stage="4"]) .power-demo__switch,
+.power-demo:is([data-stage="2"], [data-stage="3"]) .power-demo__direction,
+.power-demo[data-stage="4"] .power-demo__led {
+    opacity: 1;
+}
+
+.power-demo__switch-motion {
+    transition: transform .28s ease-out;
+}
+
+.power-demo:is([data-stage="3"], [data-stage="4"]) .power-demo__switch-motion {
+    transform: translate(24px, -7px);
+}
+
+.power-demo[data-stage="4"] .power-demo__light {
+    animation: power-demo-blink .65s ease-in-out 3 alternate;
+}
+
+@keyframes power-demo-blink {
+    from { opacity: .18; }
+    to { opacity: 1; }
+}
+
+.power-demo__controls {
+    margin-top: var(--space-md);
+    text-align: center;
+}
+
+.power-demo__controls :is([data-power-replay], [data-power-play]) {
+    background: #f8fbff;
+    border-color: #a3bbdc;
+    color: #496c9d;
+}
+
+.power-demo__controls :is([data-power-replay], [data-power-play]):hover {
+    background: #e6effc;
+    color: var(--color-primary-dark);
+}
+
+.power-demo__stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+    gap: var(--space-xs);
+    margin-bottom: var(--space-sm);
+}
+
+.power-demo__stages .btn[aria-pressed="true"] {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .power-demo__camera,
+    .power-demo__switch-motion {
+        transition: none;
+    }
+
+    .power-demo[data-stage="4"] .power-demo__light {
+        animation: none;
+    }
+}
+
+@media print {
+    .power-demo__controls {
+        display: none;
+    }
 }

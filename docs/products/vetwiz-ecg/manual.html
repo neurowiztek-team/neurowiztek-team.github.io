@@ -250,22 +250,44 @@
                     <h3 id="standard-components">1) 기본 구성품</h3>
                 <p>제품 상자를 열어 아래 구성품이 모두 들어있는지 확인해 주세요.</p>
                 <figure class="doc-figure components-photo">
-                    <img class="doc-image" src="../../../images/vetwiz/vetwiz-components.png" width="1674" height="940"
-                        alt="VetWiz ECG 구성품 사진">
+                    <svg class="doc-image" viewBox="0 0 1674 940" width="1674" height="940" role="img"
+                        aria-label="VetWiz ECG 기본 구성품. 왼쪽부터 VetWiz 하드웨어 본품, 스냅 전극 케이블, 3M 패치 전극.">
+                        <defs>
+                            <marker id="components-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto">
+                                <path d="M0 0 L10 5 L0 10 Z" fill="#19468e"/>
+                            </marker>
+                        </defs>
+                        <image href="../../../images/vetwiz/vetwiz-components.png" width="1674" height="940"/>
+                        <g fill="none" stroke="#19468e" stroke-width="4" stroke-dasharray="7 9" marker-end="url(#components-arrow)">
+                            <path d="M276 837 V696"/>
+                            <path d="M825 837 V720"/>
+                            <path d="M1385 837 V796"/>
+                        </g>
+                        <g fill="white" fill-opacity=".96" stroke="#b7cade" stroke-width="2">
+                            <rect x="80" y="850" width="392" height="68" rx="12"/>
+                            <rect x="629" y="850" width="392" height="68" rx="12"/>
+                            <rect x="1189" y="850" width="392" height="68" rx="12"/>
+                        </g>
+                        <g fill="#173d79" font-size="40" font-weight="700" text-anchor="middle">
+                            <text x="276" y="898">VetWiz 하드웨어 본품</text>
+                            <text x="825" y="898">스냅 전극 케이블</text>
+                            <text x="1385" y="898">3M 패치 전극</text>
+                        </g>
+                    </svg>
                 </figure>
                 <div class="card-grid">
                     <article class="card">
-                        <span class="card-ico" aria-hidden="true">📟</span>
+
                         <h3>VetWiz 하드웨어 본품</h3>
                         <p>ECG 측정 기기 본체 · 1개</p>
                     </article>
                     <article class="card">
-                        <span class="card-ico" aria-hidden="true">🧵</span>
+
                         <h3>스냅 전극 케이블</h3>
                         <p>90cm · 3개</p>
                     </article>
                     <article class="card">
-                        <span class="card-ico" aria-hidden="true">🩹</span>
+
                         <h3>3M 패치 전극</h3>
                         <p>2225H 3M 패치 전극 · 30개</p>
                     </article>
@@ -281,17 +303,17 @@
                     </figure>
                     <div class="card-grid">
                         <article class="card">
-                            <span class="card-ico component-icon component-icon--peg" aria-hidden="true"></span>
+
                             <h3>사지전극집게</h3>
                             <p>대형견용/소형견용 · 1개</p>
                         </article>
                         <article class="card">
-                            <span class="card-ico" aria-hidden="true">🧵</span>
+
                             <h3>스냅 전극 케이블</h3>
                             <p>150cm · 1개</p>
                         </article>
                         <article class="card">
-                            <span class="card-ico component-icon component-icon--medical" aria-hidden="true"></span>
+
                             <h3>의료용 자가점착테이프</h3>
                             <p>1개</p>
                         </article>
@@ -309,21 +331,66 @@
                     <li>
                         <span class="step-title">전원 켜기</span>
                         충전된 VetWiz-ECG 기기 본체의 전원을 켭니다.
-                        <figure class="doc-figure">
-                            <div class="app-shot app-shot-landscape quick-start-power-photo">
-                                <img src="../../../images/vetwiz/vetwiz-power-switch.gif" width="533" height="460"
-                                    alt="스위치를 오른쪽으로 밀면 상단의 LED 두 곳이 흰색으로 켜지는 모습">
+                        <figure class="doc-figure power-demo" data-stage="1">
+                            <svg class="power-demo__screen" viewBox="0 0 1400 860" role="img"
+                                aria-label="VetWiz-ECG 본체의 전원 스위치를 오른쪽으로 밀고 LED 점멸을 확인하는 시연">
+                                <defs>
+                                    <linearGradient id="power-demo-shadow-fade" gradientUnits="userSpaceOnUse" x1="0" x2="160" y1="0" y2="0">
+                                        <stop stop-color="white" stop-opacity="0"/>
+                                        <stop offset=".45" stop-color="white" stop-opacity=".5"/>
+                                        <stop offset="1" stop-color="white"/>
+                                    </linearGradient>
+                                    <mask id="power-demo-shadow" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1400">
+                                        <rect width="1400" height="1400" fill="url(#power-demo-shadow-fade)"/>
+                                    </mask>
+                                    <clipPath id="power-demo-switch"><path d="M1092 791 Q1094 770 1119 758 L1188 728 Q1209 720 1212 743 L1202 809 Q1198 825 1179 833 L1120 858 Q1093 868 1092 850 Z"/></clipPath>
+                                </defs>
+                                <rect width="1400" height="860" fill="white"/>
+                                <g class="power-demo__camera">
+                                    <image id="power-demo-device" href="../../../images/vetwiz/[뉴로위즈텍] 그래픽 요소 원본_대지 1.png" width="1400" height="1400" mask="url(#power-demo-shadow)"/>
+                                    <g class="power-demo__switch">
+                                        <path d="M1092 791 Q1094 770 1119 758 L1188 728 Q1209 720 1212 743 L1202 809 Q1198 825 1179 833 L1120 858 Q1093 868 1092 850 Z" fill="#444851"/>
+                                        <g class="power-demo__switch-motion"><use href="#power-demo-device" clip-path="url(#power-demo-switch)"/></g>
+                                    </g>
+                                    <g class="power-demo__direction" fill="#184c95">
+                                        <ellipse cx="1152" cy="799" rx="87" ry="86" fill="none" stroke="#184c95" stroke-width="7"/>
+                                        <path d="M1090 917 H1205 V899 L1240 926 L1205 953 V935 H1090 Z"/>
+                                    </g>
+                                    <g class="power-demo__led">
+                                        <ellipse cx="922" cy="637" rx="116" ry="68" fill="none" stroke="#cf2841" stroke-width="6"/>
+                                        <g class="power-demo__light" fill="white" stroke="#819ab8" stroke-width="4">
+                                            <ellipse cx="862" cy="660" rx="12" ry="8"/>
+                                            <ellipse cx="972" cy="615" rx="12" ry="8"/>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                            <figcaption class="power-demo__caption" aria-live="polite">1. 본체 전체를 확인합니다.</figcaption>
+                            <div class="power-demo__controls" hidden>
+                                <div class="power-demo__stages" role="group" aria-label="전원 켜기 시연 단계">
+                                    <button type="button" class="btn btn--outline" data-caption="1. 본체 전체를 확인합니다.">1. 본체 전체 보기</button>
+                                    <button type="button" class="btn btn--outline" data-caption="2. 본체 앞면의 전원 스위치를 확인합니다.">2. 스위치 위치 확대</button>
+                                    <button type="button" class="btn btn--outline" data-caption="3. 전원 스위치를 오른쪽으로 밉니다.">3. 스위치를 오른쪽으로 밀기</button>
+                                    <button type="button" class="btn btn--outline" data-caption="4. 살짝 줌아웃하여 상단 LED의 점멸을 확인합니다.">4. LED 점멸 확인</button>
+                                </div>
+                                <button type="button" class="btn btn--outline" data-power-replay>다시 보기</button>
+                                <button type="button" class="btn btn--outline" data-power-play>재생</button>
                             </div>
-                            <figcaption>VetWiz-ECG 기기 본체</figcaption>
                         </figure>
                     </li>
                     <li>
                         <span class="step-title">전극 부착</span>
-                        <strong>SIG</strong>(좌측 뒤쪽 발바닥) · <strong>GND</strong>(좌측 앞쪽 발바닥) ·
-                        <strong>REF</strong>(우측 앞쪽 발바닥) 위치에 전극을 발바닥과 밀착되도록 부착합니다.
+                        <div><strong>SIG</strong>(좌측 뒤쪽 발바닥) · <strong>GND</strong>(좌측 앞쪽 발바닥) ·
+                        <strong>REF</strong>(우측 앞쪽 발바닥) 위치에 전극을 발바닥과 밀착되도록 부착합니다.</div>
                         <figure class="doc-figure">
-                            <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"
-                                alt="개·고양이 전극 부착 위치. SIG는 왼쪽 뒷발바닥, GND는 왼쪽 앞발바닥, REF는 오른쪽 앞발바닥에 부착합니다.">
+                            <svg class="app-shot app-shot-landscape" viewBox="0 0 1500 900" width="1500" height="900" role="img" aria-label="개·고양이 전극 부착 위치. SIG는 왼쪽 뒷발바닥, GND는 왼쪽 앞발바닥, REF는 오른쪽 앞발바닥에 부착합니다.">
+                                <svg width="900" height="900" viewBox="0 0 900 900" overflow="hidden">
+                                    <image href="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"/>
+                                </svg>
+                                <svg x="930" y="316" width="534" height="268" viewBox="930 70 534 268" overflow="hidden">
+                                    <image href="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"/>
+                                </svg>
+                            </svg>
                             <figcaption>전극 부착 위치(SIG · GND · REF)</figcaption>
                         </figure>
                     </li>
@@ -387,8 +454,14 @@
                     <h3>1) 착용방법 (기본구성)</h3>
                 <p>측정 전, 스냅 전극 케이블을 본체에 연결하고 아래 위치에 맞춰 전극을 부착합니다.</p>
                 <figure class="doc-figure electrode-placement-figure">
-                    <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"
-                        alt="개·고양이 전극 부착 위치. SIG는 왼쪽 뒷발바닥, GND는 왼쪽 앞발바닥, REF는 오른쪽 앞발바닥에 부착합니다.">
+                    <svg class="app-shot app-shot-landscape" viewBox="0 0 1500 900" width="1500" height="900" role="img" aria-label="개·고양이 전극 부착 위치. SIG는 왼쪽 뒷발바닥, GND는 왼쪽 앞발바닥, REF는 오른쪽 앞발바닥에 부착합니다.">
+                                <svg width="900" height="900" viewBox="0 0 900 900" overflow="hidden">
+                                    <image href="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"/>
+                                </svg>
+                                <svg x="930" y="316" width="534" height="268" viewBox="930 70 534 268" overflow="hidden">
+                                    <image href="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"/>
+                                </svg>
+                            </svg>
                     <figcaption>전극 부착 위치(개·고양이)</figcaption>
                 </figure>
                 <p class="manual-inline-note"><mark class="inline-note-highlight"><span aria-hidden="true">💡</span><strong>접촉 상태가 좋지 않을 때</strong>
@@ -451,8 +524,12 @@
                         <li>
                             <span class="step-title">구독 플랜 신규 등록 &amp; 변경</span>
                             <strong>[설정] - [구독 설정]</strong>에서 구독을 변경하거나 새로 등록할 수 있습니다. 구독 요금과 결제는 Google Play 결제 화면에 표시되는 내용을 기준으로 합니다.
-                            <p class="manual-inline-note manual-inline-note--info"><mark class="inline-note-highlight"><span aria-hidden="true">🔒</span><strong>구독이 필요한 기능</strong>
-                                기기 연결·실시간 측정, 프로필 등록·수정·삭제, 리포트 내보내기는 기본 기능 구독 후 이용할 수 있습니다. 등록한 동물과 지난 측정 기록은 구독 없이도 볼 수 있습니다.</mark></p>
+                            <div class="notice notice--danger subscription-notice">
+                                <div class="notice__body">
+                                    <p class="notice__title">구독이 필요한 기능</p>
+                                    <p>기기 연결·실시간 측정, 프로필 등록·수정·삭제, 리포트 내보내기는 기본 기능 구독 후 이용할 수 있습니다. 등록한 동물과 지난 측정 기록은 구독 없이도 볼 수 있습니다.</p>
+                                </div>
+                            </div>
                             <div class="shot-grid shot-slider" tabindex="0" role="group" aria-label="구독 설정 화면 모음">
                                 <figure>
                                     <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-subscription-settings.png"
