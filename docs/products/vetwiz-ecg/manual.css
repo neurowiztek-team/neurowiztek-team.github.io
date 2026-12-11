@@ -222,6 +222,16 @@
     border-bottom: 2px solid var(--color-primary);
 }
 
+#components-guide > .doc-section > .notice {
+    padding: var(--space-sm) var(--space-md);
+    gap: var(--space-sm);
+    font-size: var(--font-size-small);
+}
+
+#components-guide > .doc-section > .notice .notice__icon {
+    font-size: 1em;
+}
+
 .profile-selection-shot {
     position: relative;
     overflow: hidden;
