@@ -766,10 +766,6 @@ figure.product-overview-image {
     width: min(100%, 427px);
 }
 
-#setup > p:first-of-type {
-    text-align: center;
-}
-
 #login-subscription .subscription-notice {
     margin-block: 1.5rem;
     font-size: .9em;
