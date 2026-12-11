@@ -232,8 +232,8 @@
     font-size: 1em;
 }
 
-#components > .notice {
-    margin-top: var(--space-xl);
+.product-vetwiz-ecg .doc-main :not(h2, h3) + .notice {
+    margin-block-start: var(--space-xl);
 }
 
 #optional-components .components-photo > img {
@@ -344,10 +344,6 @@ figure.product-overview-image {
 
 #overview > :is(#features, #ai-release) {
     margin-top: var(--space-xl);
-}
-
-#ai-release > ul + .notice {
-    margin-top: clamp(40px, 6vw, 64px);
 }
 
 #overview > :is(#features, #ai-release) > h3 {
@@ -785,7 +781,7 @@ figure.product-overview-image {
 }
 
 #login-subscription .subscription-notice {
-    margin-block: 1.5rem;
+    margin-block-end: 1.5rem;
     font-size: .9em;
 }
 
