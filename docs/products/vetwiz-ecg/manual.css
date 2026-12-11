@@ -700,20 +700,20 @@ figure.product-overview-image {
     color: var(--color-primary);
 }
 
-.report-example-caption {
+.shot-slider-caption {
     display: none;
 }
 
 @media screen {
-    .report-example-slider.has-external-caption {
+    .shot-slider.has-external-caption {
         margin-bottom: var(--space-xs);
     }
 
-    .report-example-slider.has-external-caption figcaption {
+    .shot-slider.has-external-caption figcaption {
         display: none;
     }
 
-    #report > .report-example-caption {
+    .document-manual .shot-slider + .shot-slider-caption:not(:empty) {
         display: block;
         margin: 0 0 var(--space-md);
         color: var(--color-text-muted);

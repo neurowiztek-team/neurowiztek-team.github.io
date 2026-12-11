@@ -4,7 +4,9 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
     const controls = document.createElement('div');
     controls.className = 'shot-slider-controls';
 
-    let caption;
+    const slideCaptions = slides.map((slide) => slide.querySelector('figcaption')?.textContent.trim() ?? '');
+    const caption = document.createElement('p');
+    caption.className = 'shot-slider-caption';
     let openReportImage;
     if (slider.classList.contains('report-example-slider')) {
         const dialog = document.createElement('dialog');
@@ -83,13 +85,6 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
             });
         }
     }
-    if (slider.classList.contains('report-example-slider')) {
-        caption = document.createElement('p');
-        caption.className = 'report-example-caption';
-        caption.setAttribute('aria-live', 'polite');
-        slider.classList.add('has-external-caption');
-    }
-
     const previous = document.createElement('button');
     previous.type = 'button';
     previous.className = 'btn btn--outline';
@@ -109,10 +104,8 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
         const index = currentIndex();
         previous.disabled = index === 0;
         next.disabled = index === slides.length - 1;
-        if (caption) {
-            const text = slides[index].querySelector('figcaption').textContent;
-            if (caption.textContent !== text) caption.textContent = text;
-        }
+        const text = slideCaptions[index];
+        if (caption.textContent !== text) caption.textContent = text;
     };
 
     const move = (direction) => {
@@ -165,7 +158,10 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
     slider.addEventListener('scroll', updateControls, { passive: true });
     controls.append(previous, next);
     slider.after(controls);
-    if (caption) slider.after(caption);
+    if (slideCaptions.some(Boolean)) {
+        slider.classList.add('has-external-caption');
+        slider.after(caption);
+    }
     updateControls();
 });
 
