@@ -438,8 +438,10 @@ figure.product-overview-image {
 }
 
 @media screen {
-    .electrode-placement-figure {
+    figure.electrode-placement-figure {
         position: relative;
+        width: 85%;
+        margin-inline: auto;
     }
 
     .electrode-placement-figure .app-shot {
