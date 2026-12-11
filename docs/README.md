@@ -38,6 +38,7 @@ docs/
 │  ├─ personalpolicy.html            회사 공통 개인정보 처리방침(홈페이지)
 │  ├─ vetwiz_personalpolicy.html     VetWiz(ECG) 앱 개인정보 처리방침
 │  ├─ vetwiz_eeg_personalpolicy.html VetWiz EEG 앱 개인정보처리방침
+│  ├─ measurewiz2_personalpolicy.html MeasureWiz2 앱 개인정보처리방침
 │  └─ vetwiz_account_deletion.html   VetWiz 계정·데이터 삭제 안내
 │
 ├─ 레거시 CSS(레거시 페이지 전용, 유지)
@@ -176,12 +177,13 @@ docs/
 ## 법적 고지 문서 관리 원칙
 
 - `personalpolicy.html`(회사 공통 개인정보 처리방침), `vetwiz_personalpolicy.html`,
-  `vetwiz_eeg_personalpolicy.html`, `vetwiz_account_deletion.html`은 **현재 위치(`/docs/*.html`)를 유지**합니다.
+  `vetwiz_eeg_personalpolicy.html`, `measurewiz2_personalpolicy.html`, `vetwiz_account_deletion.html`은 **현재 위치(`/docs/*.html`)를 유지**합니다.
 - 이유: 이 URL들은 앱스토어·Play 콘솔 등에 **등록된 법적 문서 주소**일 수 있어, 리디렉션·이동 자체가 위험합니다. URL 안정성을 최우선으로 둡니다.
 - 이 문서들은 공통 디자인 시스템(껍데기)만 적용했고 **법적 문구는 원문 그대로 보존**했습니다. 조항 내용을 임의로 수정하지 마세요.
 - 문서 종류(3단 체계)에는 포함하지 않는 **별도 카테고리(법적 고지)**입니다. 각 제품 문서 푸터에서 링크로 연결합니다.
 - 앱별 방침 매핑: VetWiz-ECG → `vetwiz_personalpolicy.html` + `vetwiz_account_deletion.html`,
-  VetWiz EEG → `vetwiz_eeg_personalpolicy.html`, SignalWiz·MeasureWiz → (앱 전용 방침 없음) 회사 공통 `personalpolicy.html`.
+  VetWiz EEG → `vetwiz_eeg_personalpolicy.html`, MeasureWiz2 → `measurewiz2_personalpolicy.html`,
+  SignalWiz·MeasureWiz → (앱 전용 방침 없음) 회사 공통 `personalpolicy.html`.
 - 향후 `policies/` 또는 `legal/`로 이관하려면 위험도를 검토한 뒤 스텁과 함께 별도 커밋으로 진행합니다.
 
 ---
