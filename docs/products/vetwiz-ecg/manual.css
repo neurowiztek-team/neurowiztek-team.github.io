@@ -223,7 +223,7 @@
 }
 
 #components-guide > .doc-section > .notice {
-    padding: var(--space-sm) var(--space-md);
+    padding: 15px var(--space-md);
     gap: var(--space-sm);
     font-size: var(--font-size-small);
 }
