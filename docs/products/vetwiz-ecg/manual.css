@@ -236,6 +236,10 @@
     margin-top: var(--space-xl);
 }
 
+#optional-components .components-photo > img {
+    filter: saturate(.88) brightness(.98);
+}
+
 .profile-selection-shot {
     position: relative;
     overflow: hidden;
