@@ -222,16 +222,6 @@
     border-bottom: 2px solid var(--color-primary);
 }
 
-#components-guide > .doc-section > .notice {
-    padding: 15px var(--space-md);
-    gap: var(--space-sm);
-    font-size: var(--font-size-small);
-}
-
-#components-guide > .doc-section > .notice .notice__icon {
-    font-size: 1em;
-}
-
 .product-vetwiz-ecg .doc-main :not(h2, h3) + .notice {
     margin-block-start: var(--space-xl);
 }
