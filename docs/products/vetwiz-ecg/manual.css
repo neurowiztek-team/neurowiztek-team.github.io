@@ -394,15 +394,6 @@ figure.product-overview-image {
     font-weight: 800;
 }
 
-#cautions > .notice {
-    border-block: 0;
-    border-inline-end: 0;
-    border-radius: 0;
-    background: transparent;
-    padding-block: var(--space-xs);
-}
-
-
 .inline-note-highlight {
     padding-inline: 0.16em;
     color: inherit;
