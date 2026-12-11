@@ -236,7 +236,7 @@
     margin-block-start: var(--space-xl);
 }
 
-#optional-components .components-photo > img {
+#optional-components .components-photo > .doc-image {
     filter: saturate(.88) brightness(.98);
 }
 
