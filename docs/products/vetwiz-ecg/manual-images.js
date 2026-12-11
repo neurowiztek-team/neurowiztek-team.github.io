@@ -156,8 +156,10 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
     slider.addEventListener('scroll', updateControls, { passive: true });
-    controls.append(previous, next);
-    slider.after(controls);
+    if (slides.length !== 2 || !slider.closest('.document-quick-guide')) {
+        controls.append(previous, next);
+        slider.after(controls);
+    }
     if (slideCaptions.some(Boolean)) {
         slider.classList.add('has-external-caption');
         slider.after(caption);
