@@ -352,28 +352,6 @@ figure.product-overview-image {
 }
 
 
-.settings-card > h3 {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.settings-card-number {
-    display: grid;
-    flex: 0 0 22px;
-    height: 22px;
-    place-items: center;
-    text-align: center;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    border-radius: 50%;
-    color: #fff;
-    background: var(--color-primary);
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
-
 .inline-note-highlight {
     padding-inline: 0.16em;
     color: inherit;
@@ -462,8 +440,7 @@ figure.product-overview-image {
     font-weight: 800;
 }
 
-#usage .steps .step-title,
-#cautions > h3 {
+#usage .steps .step-title {
     color: var(--color-text);
     font-size: 1.0625rem;
     font-weight: 800;
@@ -529,36 +506,24 @@ figure.product-overview-image {
 
 
 .document-manual .doc-section > h3,
-#quick-start h3[id],
-.document-manual .settings-card > h3 {
+#quick-start h3[id] {
     border-bottom: 2px solid var(--color-primary);
 }
 
-.settings-card {
-    margin-block: calc(2 * var(--space-md)) var(--space-md);
-    padding: calc(var(--space-md) + 1px);
-}
-
-.document-manual .settings-card > h3 {
-    margin-top: 0;
-    padding-bottom: var(--space-sm);
+#settings-cards .step-title {
+    margin-block: 0 2px;
     scroll-margin-top: calc(var(--header-height) + var(--space-md));
 }
 
+#settings-cards .step-title + p {
+    margin-top: 0;
+}
 
 
 .document-manual .doc-section > :is(p, ul, ol.steps) {
     margin-inline: var(--manual-text-inset);
 }
 
-
-.document-manual .settings-card > h3 {
-    padding-block: 0;
-    background: transparent;
-    color: var(--color-primary-dark);
-    font-size: 1.0625rem;
-    font-weight: 700;
-}
 
 
 @media screen and (pointer: fine) {
@@ -584,10 +549,6 @@ figure.product-overview-image {
         margin-bottom: var(--space-md);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
-    }
-
-    .chapters-paged > #usage > #settings {
-        border-color: transparent;
     }
 
     .chapters-paged > #usage > .doc-section > h3:first-child {
