@@ -682,8 +682,10 @@ figure.product-overview-image {
 
 .app-download-logo img {
     display: block;
-    width: min(100%, 257px);
+    width: min(100%, 140px);
     height: auto;
+    margin-inline-start: -18px;
+    clip-path: inset(0 0 0 12.8%);
 }
 
 
