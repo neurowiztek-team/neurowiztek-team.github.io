@@ -232,6 +232,10 @@
     font-size: 1em;
 }
 
+#components > .notice {
+    margin-top: var(--space-xl);
+}
+
 .profile-selection-shot {
     position: relative;
     overflow: hidden;
