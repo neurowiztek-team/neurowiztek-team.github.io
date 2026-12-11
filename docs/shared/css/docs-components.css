@@ -363,9 +363,11 @@ ol.steps > li::before {
     color: #fff;
     font-weight: 700;
     font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
     box-shadow: 0 0 0 4px var(--color-background);
 }
 

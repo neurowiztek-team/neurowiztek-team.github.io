@@ -4,6 +4,87 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
     const controls = document.createElement('div');
     controls.className = 'shot-slider-controls';
 
+    const slideCaptions = slides.map((slide) => slide.querySelector('figcaption')?.textContent.trim() ?? '');
+    const caption = document.createElement('p');
+    caption.className = 'shot-slider-caption';
+    let openReportImage;
+    if (slider.classList.contains('report-example-slider')) {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'report-example-dialog';
+        dialog.setAttribute('aria-label', '검진 보고서 예시 확대');
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'btn btn--outline';
+        close.textContent = '닫기';
+        close.addEventListener('click', () => dialog.close());
+        const pageLabel = document.createElement('span');
+        pageLabel.setAttribute('aria-live', 'polite');
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'report-example-toolbar';
+        toolbar.append(close, pageLabel);
+
+        const viewport = document.createElement('div');
+        viewport.className = 'report-example-viewport';
+
+        const pageButton = (label, arrow) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn btn--outline';
+            button.setAttribute('aria-label', label);
+            button.textContent = arrow;
+            return button;
+        };
+        const previousPage = pageButton('이전 보고서 페이지', '←');
+        const nextPage = pageButton('다음 보고서 페이지', '→');
+        const viewer = document.createElement('div');
+        viewer.className = 'report-example-viewer';
+        viewer.append(previousPage, viewport, nextPage);
+        dialog.append(toolbar, viewer);
+        document.body.append(dialog);
+
+        let pageIndex;
+        const showPage = (index) => {
+            if (index < 0 || index >= slides.length) return;
+            pageIndex = index;
+            const preview = slides[index].querySelector('.app-shot').cloneNode(true);
+            preview.removeAttribute('role');
+            preview.removeAttribute('tabindex');
+            preview.removeAttribute('aria-label');
+            viewport.replaceChildren(preview);
+            viewport.scrollTop = 0;
+            pageLabel.textContent = (index + 1) + ' / ' + slides.length;
+            previousPage.disabled = index === 0;
+            nextPage.disabled = index === slides.length - 1;
+        };
+
+        previousPage.addEventListener('click', () => showPage(pageIndex - 1));
+        nextPage.addEventListener('click', () => showPage(pageIndex + 1));
+        dialog.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            showPage(pageIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+        });
+
+        openReportImage = (trigger) => {
+            if (!trigger || dialog.open) return;
+            showPage(slides.indexOf(trigger.closest('figure')));
+            dialog.showModal();
+        };
+
+        for (const slide of slides) {
+            const trigger = slide.querySelector('.app-shot');
+            trigger.setAttribute('role', 'button');
+            trigger.tabIndex = 0;
+            trigger.setAttribute('aria-label', slide.querySelector('figcaption').textContent + ' 확대');
+            trigger.addEventListener('click', () => openReportImage(trigger));
+            trigger.addEventListener('keydown', (event) => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                openReportImage(trigger);
+            });
+        }
+    }
     const previous = document.createElement('button');
     previous.type = 'button';
     previous.className = 'btn btn--outline';
@@ -20,8 +101,11 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
             ? index : closest, 0);
 
     const updateControls = () => {
-        previous.disabled = currentIndex() === 0;
-        next.disabled = currentIndex() === slides.length - 1;
+        const index = currentIndex();
+        previous.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        const text = slideCaptions[index];
+        if (caption.textContent !== text) caption.textContent = text;
     };
 
     const move = (direction) => {
@@ -37,7 +121,12 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
         slider.addEventListener('pointerdown', (event) => {
             if (event.pointerType !== 'mouse' || event.button !== 0) return;
             event.preventDefault();
-            drag = { x: event.clientX, index: currentIndex(), offset: slider.scrollLeft };
+            drag = {
+                x: event.clientX,
+                index: currentIndex(),
+                offset: slider.scrollLeft,
+                trigger: event.target.closest('.app-shot[role="button"]'),
+            };
             slider.classList.add('is-dragging');
             slider.setPointerCapture(event.pointerId);
         });
@@ -49,12 +138,14 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
         const finishDrag = (event, canceled) => {
             if (!drag) return;
             const distance = drag.x - event.clientX;
+            const trigger = drag.trigger;
             const direction = !canceled && Math.abs(distance) >= 35 ? Math.sign(distance) : 0;
             const index = Math.max(0, Math.min(slides.length - 1, drag.index + direction));
             drag = undefined;
             slider.classList.remove('is-dragging');
             slider.scrollLeft = slideOffset(slides[index]);
             updateControls();
+            if (!canceled && Math.abs(distance) < 5) openReportImage?.(trigger);
         };
 
         slider.addEventListener('pointerup', (event) => finishDrag(event, false));
@@ -65,20 +156,20 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
     slider.addEventListener('scroll', updateControls, { passive: true });
-    controls.append(previous, next);
-    slider.after(controls);
+    if (slides.length !== 2 || !slider.closest('.document-quick-guide')) {
+        controls.append(previous, next);
+        slider.after(controls);
+    }
+    if (slideCaptions.some(Boolean)) {
+        slider.classList.add('has-external-caption');
+        slider.after(caption);
+    }
     updateControls();
 });
 
 
 const chapterContainer = document.querySelector('.document-manual .doc-main');
 if (chapterContainer) {
-    const isTry2 = document.body.classList.contains('manual-try2');
-    if (isTry2) {
-        const hero = chapterContainer.querySelector(':scope > .doc-hero');
-        chapterContainer.parentElement.prepend(hero);
-    }
-
     const chapters = Array.from(chapterContainer.querySelectorAll(':scope > .doc-section'));
     const usage = chapterContainer.querySelector(':scope > #usage');
     const usageCards = Array.from(usage.querySelectorAll(':scope > .doc-section'));
@@ -106,11 +197,7 @@ if (chapterContainer) {
     };
 
     const navigation = [createNavigation(), createNavigation()];
-    if (isTry2) {
-        chapterContainer.before(navigation[0].nav);
-    } else {
-        chapters[0].before(navigation[0].nav);
-    }
+    chapters[0].before(navigation[0].nav);
     pager.before(navigation[1].nav);
 
     const updateLink = (link, chapter) => {
@@ -290,4 +377,62 @@ if (chapterContainer) {
 
     showChapter();
     window.addEventListener('hashchange', () => showChapter());
+}
+
+const powerDemo = document.querySelector('.power-demo');
+if (powerDemo) {
+    const controls = powerDemo.querySelector('.power-demo__controls');
+    const stages = Array.from(controls.querySelectorAll('[data-caption]'));
+    const caption = powerDemo.querySelector('.power-demo__caption');
+    const play = controls.querySelector('[data-power-play]');
+    const stageDurations = [1550, 1850, 1450, 2800];
+    let stage = 0;
+    let timer;
+
+    const showStage = (index) => {
+        stage = index;
+        powerDemo.dataset.stage = String(index + 1);
+        caption.textContent = stages[index].dataset.caption;
+        stages.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    };
+
+    const pause = () => {
+        window.clearTimeout(timer);
+        timer = undefined;
+        play.textContent = '재생';
+    };
+
+    const advance = () => {
+        if (stage === stages.length - 1) {
+            pause();
+            return;
+        }
+        showStage(stage + 1);
+        timer = window.setTimeout(advance, stageDurations[stage]);
+    };
+
+    const start = () => {
+        pause();
+        play.textContent = '일시정지';
+        timer = window.setTimeout(advance, stageDurations[stage]);
+    };
+
+    stages.forEach((button, index) => button.addEventListener('click', () => {
+        pause();
+        showStage(index);
+    }));
+    controls.querySelector('[data-power-replay]').addEventListener('click', () => {
+        showStage(0);
+        start();
+    });
+    play.addEventListener('click', () => {
+        if (timer !== undefined) {
+            pause();
+            return;
+        }
+        if (stage === stages.length - 1) showStage(0);
+        start();
+    });
+    showStage(0);
+    controls.hidden = false;
 }

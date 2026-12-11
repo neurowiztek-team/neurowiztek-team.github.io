@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="manual.css">
 </head>
 
-<body class="docs-page product-vetwiz-ecg document-manual manual-try2">
+<body class="docs-page product-vetwiz-ecg document-manual">
     <a class="skip-link" href="#main">본문 바로가기</a>
 
     <!-- ═══════════ 공통 헤더 ═══════════ -->
@@ -28,7 +28,7 @@
         <div class="doc-header__inner">
             <a class="doc-brand" href="../../../index.html">
                 <img src="../../../images/logo/VetWiz 아이콘-01.jpg" alt="">
-                <span>VetWiz-ECG <span class="doc-brand__sub">문서</span></span>
+                <span>VetWiz ECG: 반려동물용</span>
             </a>
             <button class="doc-menu-toggle" type="button" aria-label="메뉴 열기" aria-controls="doc-nav"
                 aria-expanded="false">☰</button>
@@ -67,9 +67,9 @@
                         </li>
                         <li>
                             <details class="manual-toc-group" name="vetwiz-manual-toc">
-                                <summary>2. 구성품 안내</summary>
+                                <summary>2. 구성품</summary>
                                 <ul>
-                                    <li><a href="#components-guide">구성품 안내 보기</a></li>
+                                    <li><a href="#components-guide">구성품 보기</a></li>
                                     <li><a href="#components">1) 기본 구성품</a></li>
                                     <li><a href="#optional-components">2) 옵션 구성품</a></li>
                                 </ul>
@@ -78,18 +78,18 @@
                         <li><a href="#quick-start">3. 쉽게 따라하는 빠른 시작</a></li>
                         <li>
                             <details class="manual-toc-group" name="vetwiz-manual-toc">
-                                <summary>4. 사용방법</summary>
+                                <summary>4. 애플리케이션 사용법</summary>
                                 <ul>
                                     <li><a href="#setup">1) 착용방법 (기본구성)</a></li>
                                     <li><a href="#app-install">2) 앱 설치 및 권한 허용</a></li>
                                     <li><a href="#login-subscription">3) 로그인 및 구독</a></li>
-                                    <li><a href="#app-connect">4) 기기연결</a></li>
-                                    <li><a href="#profile">5) 프로필등록</a></li>
+                                    <li><a href="#app-connect">4) 기기 연결</a></li>
+                                    <li><a href="#profile">5) 프로필 등록</a></li>
                                     <li><a href="#measure">6) 측정 및 저장</a></li>
                                     <li><a href="#cautions">7) 측정 시 주의사항</a></li>
                                     <li><a href="#result">8) 결과 확인</a></li>
                                     <li><a href="#report">9) 보고서 내보내기(PDF)</a></li>
-                                    <li><a href="#search">10) 검색기능</a></li>
+                                    <li><a href="#search">10) 검색 기능</a></li>
                                     <li><a href="#settings">11) 환경설정</a></li>
                                 </ul>
                             </details>
@@ -107,10 +107,10 @@
                         </li>
                         <li>
                             <details class="manual-toc-group" name="vetwiz-manual-toc">
-                                <summary>6. 자주 묻는 질문</summary>
+                                <summary>6. 문제 해결</summary>
                                 <ul>
-                                    <li><a href="#faq">자주 묻는 질문 보기</a></li>
-                                    <li><a href="#troubleshooting">1) 문제 해결</a></li>
+                                    <li><a href="#troubleshooting">문제 해결 보기</a></li>
+                                    <li><a href="#faq">1) 자주 묻는 질문</a></li>
                                 </ul>
                             </details>
                         </li>
@@ -125,8 +125,7 @@
 
             <section class="doc-hero">
                 <h1>VetWiz-ECG 제품 사용설명서</h1>
-                <p>VetWiz-ECG는 동물의 심전도(ECG)를 측정·분석하는 시스템으로, 측정 기기 본체와 전용 VetWiz 앱으로 구성됩니다.
-                    이 문서는 처음 사용자를 위한 <strong>빠른 시작</strong>, 기기 사용설명, 그리고 <strong>VetWiz 앱 사용법</strong>을 한 곳에 담고 있습니다.</p>
+                <p>VetWiz-ECG는 동물의 심전도(ECG)를 측정·분석하는 시스템입니다. 측정기 본체와 전용 VetWiz 앱으로 신호를 측정·녹화하고 결과를 확인합니다.</p>
                 <div class="doc-hero__meta">
                     <span>동물 심전도(ECG) 측정</span>
                     <span>Bluetooth 5.0</span>
@@ -135,27 +134,103 @@
             </section>
 
             <section class="doc-section" id="overview">
-                <h2><span class="sec-no">1.</span> 제품 개요</h2>
+                <h2><span class="sec-no">1</span> 제품 개요</h2>
                 <p class="lead">VetWiz-ECG는 고정밀 ECG 센서로 동물의 심전도를 측정하고, 블루투스로 전용 앱에 실시간 전송하여
                     심박·호흡 등을 확인·기록하는 동물 생체신호 측정 솔루션입니다.</p>
-                <div class="product-overview-layout">
-                    <figure class="doc-figure figure-wide">
-                        <a class="product-overview-image" href="https://play.google.com/store/apps/details?id=com.neurowiztek.vetwiz&amp;pcampaignid=web_share">
-                            <img class="doc-image" src="../../../images/vetwiz/vetwiz-product-google-play.png" width="1500" height="1200"
-                                alt="VetWiz-ECG 제품 및 구성품. Google Play에서 VetWiz 앱 보기">
-                        </a>
-                    </figure>
-                    <div class="product-overview-summary">
-                        <h3>&lt;핵심 개요&gt;</h3>
-                        <ul>
-                            <li>고정밀 ECG 센서로 동물의 심전도 측정</li>
-                            <li>반려동물, 실험동물 등 다양한 동물에 적용 가능</li>
-                            <li>블루투스 5.0 무선 통신으로 실시간 데이터 전송</li>
-                            <li>C Type(USB Type-C) 충전식 배터리</li>
-                            <li>전용 VetWiz 앱 제공(측정·기록·보고서 내보내기)</li>
-                        </ul>
-                    </div>
-                </div>
+                <figure class="doc-figure product-overview-image">
+                    <svg class="doc-image" viewBox="0 0 1544 1008" width="1544" height="1008" role="img"
+                        aria-labelledby="vetwiz-cover-title" aria-describedby="vetwiz-cover-permit">
+                        <title id="vetwiz-cover-title">VetWiz-ECG 반려동물용 심전도 측정 시스템</title>
+                        <desc id="vetwiz-cover-permit">동물용 의료기기 허가, 허가번호 제450-001호. 반려동물(개·고양이)용 실시간 심전도 AI 측정·분석 시스템. VetWiz 앱 다운로드 QR 코드 및 Google Play 안내.</desc>
+                        <defs>
+                            <linearGradient id="vetwiz-cover-sky" x2="100%" y2="0%">
+                                <stop stop-color="#eef2fa"/>
+                                <stop offset="100%" stop-color="#eaf2fc"/>
+                            </linearGradient>
+                            <filter id="vetwiz-cover-equipment-soft-edge" x="-5%" y="-8%" width="110%" height="116%">
+                                <feGaussianBlur stdDeviation="5"/>
+                            </filter>
+                            <mask id="vetwiz-cover-equipment" maskUnits="userSpaceOnUse" x="0" y="0" width="1560" height="1008">
+                                <path fill="white" filter="url(#vetwiz-cover-equipment-soft-edge)"
+                                    d="M600 693 L644 406 Q655 349 700 349 L1229 371 Q1294 373 1290 440 L1279 560 Q1311 618 1303 713 Q1299 732 1263 735 L1255 781 Q1258 835 1250 905 L1206 970 Q1180 994 1118 999 L976 979 Q948 965 943 929 Q878 930 813 934 Q763 943 728 912 Q676 923 651 890 Q624 890 605 874 Q571 856 583 828 Q592 808 621 794 L692 765 Q617 757 603 734 Q593 720 600 693 Z"/>
+                            </mask>
+                            <linearGradient id="vetwiz-cover-pet-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="8%" stop-color="white" stop-opacity="0"/>
+                                <stop offset="24%" stop-color="white"/>
+                                <stop offset="55%" stop-color="white"/>
+                                <stop offset="88%" stop-color="white" stop-opacity=".2"/>
+                                <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="vetwiz-cover-pet-side-fade">
+                                <stop stop-color="white" stop-opacity="0"/>
+                                <stop offset="16%" stop-color="white"/>
+                                <stop offset="80%" stop-color="white"/>
+                                <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                            </linearGradient>
+                            <mask id="vetwiz-cover-pet-side-mask" maskUnits="userSpaceOnUse" x="1118" y="45" width="442" height="453">
+                                <rect x="1118" y="45" width="442" height="453" fill="url(#vetwiz-cover-pet-side-fade)"/>
+                            </mask>
+                            <mask id="vetwiz-cover-pet-mask" maskUnits="userSpaceOnUse" x="1118" y="45" width="442" height="453">
+                                <rect x="1118" y="45" width="442" height="453" fill="url(#vetwiz-cover-pet-fade)"
+                                    mask="url(#vetwiz-cover-pet-side-mask)"/>
+                            </mask>
+                        </defs>
+                        <rect width="1544" height="1008" fill="url(#vetwiz-cover-sky)"/>
+                        <g transform="translate(-70 0)" mask="url(#vetwiz-cover-pet-mask)" style="mix-blend-mode: multiply">
+                            <svg x="1118" y="45" width="442" height="453" viewBox="112 0 441 452" overflow="hidden">
+                                <image href="../../../images/vetwiz/vetwiz-cover-pet-backdrop.png" width="553" height="461"/>
+                            </svg>
+                        </g>
+                        <g fill="white" stroke="#dce6f3" stroke-width="2" transform="translate(0 30)">
+                            <rect x="54" y="367" width="282.24" height="399.84" rx="8"/>
+                            <image href="../../../images/vetwiz/vetwiz-ecg-report-example-1.png" x="60" y="373" width="271.46" height="388.08"/>
+                            <rect x="238" y="367" width="282.24" height="399.84" rx="8"/>
+                            <image href="../../../images/vetwiz/vetwiz-ecg-report-example-2.png" x="244" y="373" width="271.46" height="388.08"/>
+                            <rect x="422" y="367" width="282.24" height="399.84" rx="8"/>
+                            <image href="../../../images/vetwiz/vetwiz-ecg-report-example-3.png" x="428" y="373" width="271.46" height="388.08"/>
+                            <rect x="606" y="367" width="282.24" height="399.84" rx="8"/>
+                            <image href="../../../images/vetwiz/vetwiz-ecg-report-example-4.png" x="612" y="373" width="271.46" height="388.08"/>
+                        </g>
+                        <image href="../../../images/vetwiz/vetwiz-cover-photo.png" width="1560" height="1008"
+                            mask="url(#vetwiz-cover-equipment)" transform="translate(185 0)"/>
+                        <svg x="54" y="39" width="196" height="89" viewBox="49 48 187 85" overflow="hidden"
+                            style="mix-blend-mode: multiply">
+                            <image href="../../../images/vetwiz/vetwiz-overview-full-poster.png" width="1024" height="1449"/>
+                        </svg>
+                        <g fill="#173d79" text-anchor="end">
+                            <text x="1490" y="72" font-size="28" font-weight="700">동물용 의료기기 허가</text>
+                            <text x="1490" y="108" font-size="24" font-weight="500">허가번호 제450-001호</text>
+                        </g>
+                        <g transform="translate(50 150) scale(1.06) translate(-95 -150)">
+                            <text x="105" y="182" fill="#25354b" font-size="34" font-weight="600">
+                                <tspan x="105">반려동물(개·고양이)용</tspan>
+                                <tspan x="105" y="342" fill="#1d4693">실시간 심전도 AI 측정·분석 시스템</tspan>
+                            </text>
+                            <svg x="95" y="192" width="650" height="106" viewBox="0 151 550 90" overflow="hidden"
+                                style="mix-blend-mode: multiply">
+                                <image href="../../../images/vetwiz/vetwiz-cover-title-art.png" width="550" height="247"/>
+                            </svg>
+                        </g>
+                        <svg x="50" y="835" width="588" height="150.36" viewBox="48 1192 470 120" overflow="hidden">
+                            <defs>
+                                <clipPath id="vetwiz-cover-download-cutout">
+                                    <rect x="55" y="1198" width="109" height="108" rx="24"/>
+                                    <rect x="185" y="1201" width="108" height="107" rx="3"/>
+                                    <rect x="310" y="1239" width="202" height="66" rx="7"/>
+                                </clipPath>
+                            </defs>
+                            <image href="../../../images/vetwiz/vetwiz-overview-full-poster.png" width="1024" height="1449"
+                                clip-path="url(#vetwiz-cover-download-cutout)"/>
+                        </svg>
+                    </svg>
+                </figure>
+                <ul>
+                    <li>고정밀 ECG 센서로 동물의 심전도 측정</li>
+                    <li>반려동물(개, 고양이) 대상 Lead 2 측정방식</li>
+                    <li>휴대 및 착용이 가능한 포터블·웨어러블 타입</li>
+                    <li>블루투스 5.0 무선 통신으로 실시간 데이터 전송 · 전용 앱 연동</li>
+                    <li>USB Type-C 충전식</li>
+                </ul>
 
                 <section class="doc-section" id="features">
                     <h3>1) 기본 기능</h3>
@@ -166,74 +241,107 @@
                         <li>프로필·측정 데이터 검색 기능</li>
                         <li>이상 심박 알림, 소리·화면 등 앱 관련 설정</li>
                     </ul>
-                    <p>각 기능의 화면별 자세한 사용 방법은 <a href="#app-install">VetWiz 앱 사용법</a>에서 확인하세요.</p>
                 </section>
                 <section class="doc-section" id="ai-release">
                     <h3>2) AI + 기능</h3>
                     <ul>
                         <li>AI 순차 출시 예정</li>
                     </ul>
+                    <div class="notice notice--info">
+                        <span class="notice__icon" aria-hidden="true">📎</span>
+                        <div class="notice__body">
+                            <p class="notice__title">참고</p>
+                            <p>각 기능의 화면별 자세한 사용 방법은 <a href="#app-install">VetWiz 앱 사용법</a>에서 확인하세요.</p>
+                        </div>
+                    </div>
                 </section>
             </section>
 
             <section class="doc-section" id="components-guide">
-                <h2><span class="sec-no">2.</span> 구성품 안내</h2>
+                <h2><span class="sec-no">2</span> 구성품</h2>
                 <section class="doc-section" id="components">
                     <h3 id="standard-components">1) 기본 구성품</h3>
                 <p>제품 상자를 열어 아래 구성품이 모두 들어있는지 확인해 주세요.</p>
                 <figure class="doc-figure components-photo">
-                    <img class="doc-image" src="../../../images/vetwiz/vetwiz-components.png" width="1674" height="940"
-                        alt="VetWiz ECG 구성품 사진">
+                    <svg class="doc-image" viewBox="0 0 1673 940" width="1673" height="940" role="img"
+                        aria-label="VetWiz ECG 기본 구성품. 왼쪽부터 VetWiz 하드웨어 본품, 스냅 전극 케이블, 3M 패치 전극.">
+                        <image href="../../../images/vetwiz/vetwiz-components-aligned.png" width="1673" height="940"/>
+                    </svg>
                 </figure>
                 <div class="card-grid">
                     <article class="card">
-                        <span class="card-ico" aria-hidden="true">📟</span>
+
                         <h3>VetWiz 하드웨어 본품</h3>
                         <p>ECG 측정 기기 본체 · 1개</p>
                     </article>
                     <article class="card">
-                        <span class="card-ico" aria-hidden="true">🧵</span>
+
                         <h3>스냅 전극 케이블</h3>
                         <p>90cm · 3개</p>
                     </article>
                     <article class="card">
-                        <span class="card-ico" aria-hidden="true">🩹</span>
+
                         <h3>3M 패치 전극</h3>
                         <p>2225H 3M 패치 전극 · 30개</p>
                     </article>
                 </div>
-                <p class="manual-inline-note"><mark class="inline-note-highlight"><span aria-hidden="true">⚠️</span><strong>구성품 누락 시</strong> 구성품이 누락되었거나 손상된 경우, 임의로 사용하지 말고
-                    구입처 또는 <a href="#contact">고객지원</a>으로 문의해 주세요.</mark></p>
+                <div class="notice notice--danger">
+                    <span class="notice__icon" aria-hidden="true">⚠️</span>
+                    <div class="notice__body">
+                        <p class="notice__title">구성품 누락 시</p>
+                        <p>구성품이 누락되었거나 손상된 경우, 임의로 사용하지 말고 구입처 또는 <a href="#contact">고객지원</a>으로 문의해 주세요.</p>
+                    </div>
+                </div>
                 </section>
                 <section class="doc-section" id="optional-components">
                     <h3>2) 옵션 구성품</h3>
                     <figure class="doc-figure components-photo">
-                        <img class="doc-image" src="../../../images/vetwiz/vetwiz-optional-components.png" width="1686" height="933"
-                            alt="사지전극집게, 스냅 전극케이블, 의료용 자가점착테이프">
+                        <svg class="doc-image" viewBox="0 0 1673 940" width="1673" height="940" role="img"
+                            aria-label="사지전극집게, 스냅 전극 케이블, 의료용 자가점착테이프">
+                            <defs>
+                                <image id="optional-components-photo" href="../../../images/vetwiz/vetwiz-optional-components-aligned.png" width="1673" height="940"/>
+                            </defs>
+                            <svg width="1673" height="140" viewBox="0 0 1673 140" overflow="hidden">
+                                <use href="#optional-components-photo"/>
+                            </svg>
+                            <!-- Extend the empty tabletop strip between the logo and the components. -->
+                            <svg y="140" width="1673" height="42" viewBox="0 140 1673 20" preserveAspectRatio="none" overflow="hidden">
+                                <use href="#optional-components-photo"/>
+                            </svg>
+                            <svg y="182" width="1673" height="758" viewBox="0 160 1673 758" overflow="hidden">
+                                <use href="#optional-components-photo"/>
+                            </svg>
+                        </svg>
                     </figure>
                     <div class="card-grid">
                         <article class="card">
-                            <span class="card-ico component-icon component-icon--peg" aria-hidden="true"></span>
+
                             <h3>사지전극집게</h3>
                             <p>대형견용/소형견용 · 1개</p>
                         </article>
                         <article class="card">
-                            <span class="card-ico" aria-hidden="true">🧵</span>
-                            <h3>스냅 전극케이블</h3>
+
+                            <h3>스냅 전극 케이블</h3>
                             <p>150cm · 1개</p>
                         </article>
                         <article class="card">
-                            <span class="card-ico component-icon component-icon--medical" aria-hidden="true"></span>
+
                             <h3>의료용 자가점착테이프</h3>
                             <p>1개</p>
                         </article>
                     </div>
-                    <p class="manual-inline-note"><mark class="inline-note-highlight"><span aria-hidden="true">❗</span><strong>옵션 액세서리의 구매 및 견적</strong>은 본사 <span aria-hidden="true">☎️</span> <a href="tel:02-3292-0502">02-3292-0502</a>로 구매 문의를 부탁드립니다.</mark></p>
+                    <div class="notice notice--danger">
+                        <span class="notice__icon" aria-hidden="true">❗</span>
+                        <div class="notice__body">
+                            <p class="notice__title">옵션 액세서리의 구매 및 도입문의</p>
+                            <p>본사 <a href="tel:02-3292-0502">02-3292-0502</a>로 문의해 주세요.</p>
+                        </div>
+                    </div>
                 </section>
             </section>
 
             <section class="doc-section" id="quick-start">
-                <h2><span class="sec-no">3.</span> 쉽게 따라하는 빠른 시작</h2>
+                <h2><span class="sec-no">3</span> 쉽게 따라하는 빠른 시작</h2>
                 <p>제품을 처음 받았다면 아래 순서대로 진행하세요. 각 단계의 자세한 설명은 이어지는 섹션에서 확인할 수 있습니다.</p>
 
                 <h3 id="quick-start-steps">단계별 안내</h3>
@@ -241,19 +349,73 @@
                     <li>
                         <span class="step-title">전원 켜기</span>
                         충전된 VetWiz-ECG 기기 본체의 전원을 켭니다.
-                        <figure class="doc-figure">
-                            <img class="app-shot quick-start-illustration" src="../../../images/vetwiz/[뉴로위즈텍] 그래픽 요소 원본_대지 1.png"
-                                alt="VetWiz-ECG 기기 본체">
-                            <figcaption>VetWiz-ECG 기기 본체</figcaption>
+                        <figure class="doc-figure power-demo" data-stage="1">
+                            <svg class="power-demo__screen" viewBox="0 0 1400 860" role="img"
+                                aria-label="VetWiz-ECG 본체의 전원 스위치를 오른쪽으로 밀고 LED 점멸을 확인하는 시연">
+                                <defs>
+                                    <linearGradient id="power-demo-shadow-fade" gradientUnits="userSpaceOnUse" x1="0" x2="160" y1="0" y2="0">
+                                        <stop stop-color="white" stop-opacity="0"/>
+                                        <stop offset=".45" stop-color="white" stop-opacity=".5"/>
+                                        <stop offset="1" stop-color="white"/>
+                                    </linearGradient>
+                                    <mask id="power-demo-shadow" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1400">
+                                        <rect width="1400" height="1400" fill="url(#power-demo-shadow-fade)"/>
+                                    </mask>
+                                    <clipPath id="power-demo-switch"><path d="M1092 791 Q1094 770 1119 758 L1188 728 Q1209 720 1212 743 L1202 809 Q1198 825 1179 833 L1120 858 Q1093 868 1092 850 Z"/></clipPath>
+                                </defs>
+                                <rect width="1400" height="860" fill="white"/>
+                                <g class="power-demo__camera">
+                                    <image id="power-demo-device" href="../../../images/vetwiz/[뉴로위즈텍] 그래픽 요소 원본_대지 1.png" width="1400" height="1400" mask="url(#power-demo-shadow)"/>
+                                    <g class="power-demo__switch">
+                                        <path d="M1092 791 Q1094 770 1119 758 L1188 728 Q1209 720 1212 743 L1202 809 Q1198 825 1179 833 L1120 858 Q1093 868 1092 850 Z" fill="#444851"/>
+                                        <g class="power-demo__switch-motion"><use href="#power-demo-device" clip-path="url(#power-demo-switch)"/></g>
+                                    </g>
+                                    <g class="power-demo__direction" fill="#184c95">
+                                        <ellipse cx="1152" cy="799" rx="87" ry="86" fill="none" stroke="#184c95" stroke-width="7"/>
+                                        <path d="M1090 917 H1205 V899 L1240 926 L1205 953 V935 H1090 Z"/>
+                                    </g>
+                                    <g class="power-demo__led">
+                                        <ellipse cx="922" cy="637" rx="116" ry="68" fill="none" stroke="#cf2841" stroke-width="6"/>
+                                        <g class="power-demo__light" fill="white" stroke="#819ab8" stroke-width="4">
+                                            <ellipse cx="862" cy="660" rx="12" ry="8"/>
+                                            <ellipse cx="972" cy="615" rx="12" ry="8"/>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                            <figcaption class="power-demo__caption" aria-live="polite">1. 본체 전체를 확인합니다.</figcaption>
+                            <div class="power-demo__controls" hidden>
+                                <div class="power-demo__stages" role="group" aria-label="전원 켜기 시연 단계">
+                                    <button type="button" class="btn btn--outline" data-caption="1. 본체 전체를 확인합니다.">1. 본체 전체 보기</button>
+                                    <button type="button" class="btn btn--outline" data-caption="2. 본체 앞면의 전원 스위치를 확인합니다.">2. 스위치 위치 확대</button>
+                                    <button type="button" class="btn btn--outline" data-caption="3. 전원 스위치를 오른쪽으로 밉니다.">3. 스위치를 오른쪽으로 밀기</button>
+                                    <button type="button" class="btn btn--outline" data-caption="4. 살짝 줌아웃하여 상단 LED의 점멸을 확인합니다.">4. LED 점멸 확인</button>
+                                </div>
+                                <button type="button" class="btn btn--outline" data-power-replay>다시 보기</button>
+                                <button type="button" class="btn btn--outline" data-power-play>재생</button>
+                            </div>
                         </figure>
                     </li>
                     <li>
                         <span class="step-title">전극 부착</span>
-                        <strong>SIG</strong>(좌측 뒷쪽 발바닥) · <strong>GND</strong>(좌측 앞쪽 발바닥) ·
-                        <strong>REF</strong>(우측 앞쪽 발바닥) 위치에 전극을 발바닥과 밀착되도록 부착합니다.
+                        <div><strong>SIG</strong>(좌측 뒤쪽 발바닥) · <strong>GND</strong>(좌측 앞쪽 발바닥) ·
+                        <strong>REF</strong>(우측 앞쪽 발바닥) 위치에 전극을 발바닥과 밀착되도록 부착합니다.</div>
                         <figure class="doc-figure">
-                            <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"
-                                alt="개·고양이 전극 부착 위치. SIG는 왼쪽 뒷발바닥, GND는 왼쪽 앞발바닥, REF는 오른쪽 앞발바닥에 부착합니다.">
+                            <svg class="app-shot app-shot-landscape" viewBox="0 0 1500 900" width="1500" height="900" role="img" aria-label="개·고양이 전극 부착 위치. SIG는 왼쪽 뒷발바닥, GND는 왼쪽 앞발바닥, REF는 오른쪽 앞발바닥에 부착합니다.">
+                                <svg width="900" height="900" viewBox="0 0 900 900" overflow="hidden">
+                                    <image href="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"/>
+                                </svg>
+                                <svg x="930" y="316" width="534" height="268" viewBox="930 70 534 268" overflow="hidden">
+                                    <svg x="930" y="70" width="534" height="190" viewBox="930 70 534 190" overflow="hidden">
+                                        <image href="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"/>
+                                    </svg>
+                                    <g class="electrode-placement-labels" text-anchor="middle">
+                                        <text x="1066" y="294" class="electrode-placement-label--sig">왼쪽<tspan x="1066" dy="32">뒷발바닥</tspan></text>
+                                        <text x="1197" y="294" class="electrode-placement-label--gnd">왼쪽<tspan x="1197" dy="32">앞발바닥</tspan></text>
+                                        <text x="1328" y="294">오른쪽<tspan x="1328" dy="32">앞발바닥</tspan></text>
+                                    </g>
+                                </svg>
+                            </svg>
                             <figcaption>전극 부착 위치(SIG · GND · REF)</figcaption>
                         </figure>
                     </li>
@@ -308,25 +470,49 @@
                     </li>
                 </ol>
 
-                <p class="manual-inline-note manual-inline-note--tip"><mark class="inline-note-highlight"><span aria-hidden="true">💡</span><strong>팁</strong> 앱 화면별 상세 사용 방법(측정·검색·설정·보고서 등)은 <a href="#app-install">VetWiz 앱 사용법</a>에서 확인하세요.</mark></p>
+                <div class="notice notice--tip">
+                    <span class="notice__icon" aria-hidden="true">💡</span>
+                    <div class="notice__body">
+                        <p class="notice__title">팁</p>
+                        <p>앱 화면별 상세 사용 방법(측정·검색·설정·보고서 등)은 <a href="#app-install">VetWiz 앱 사용법</a>에서 확인하세요.</p>
+                    </div>
+                </div>
             </section>
 
             <section class="doc-section" id="usage">
-                <h2><span class="sec-no">4.</span> 사용방법</h2>
+                <h2><span class="sec-no">4</span> 애플리케이션 사용법</h2>
                 <section class="doc-section" id="setup">
                     <h3>1) 착용방법 (기본구성)</h3>
                 <p>측정 전, 스냅 전극 케이블을 본체에 연결하고 아래 위치에 맞춰 전극을 부착합니다.</p>
                 <figure class="doc-figure electrode-placement-figure">
-                    <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"
-                        alt="개·고양이 전극 부착 위치. SIG는 왼쪽 뒷발바닥, GND는 왼쪽 앞발바닥, REF는 오른쪽 앞발바닥에 부착합니다.">
+                    <svg class="app-shot app-shot-landscape" viewBox="0 0 1500 900" width="1500" height="900" role="img" aria-label="개·고양이 전극 부착 위치. SIG는 왼쪽 뒷발바닥, GND는 왼쪽 앞발바닥, REF는 오른쪽 앞발바닥에 부착합니다.">
+                                <svg width="900" height="900" viewBox="0 0 900 900" overflow="hidden">
+                                    <image href="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"/>
+                                </svg>
+                                <svg x="930" y="316" width="534" height="268" viewBox="930 70 534 268" overflow="hidden">
+                                    <svg x="930" y="70" width="534" height="190" viewBox="930 70 534 190" overflow="hidden">
+                                        <image href="../../../images/vetwiz/vetwiz-electrode-placement.png" width="1500" height="900"/>
+                                    </svg>
+                                    <g class="electrode-placement-labels" text-anchor="middle">
+                                        <text x="1066" y="294" class="electrode-placement-label--sig">왼쪽<tspan x="1066" dy="32">뒷발바닥</tspan></text>
+                                        <text x="1197" y="294" class="electrode-placement-label--gnd">왼쪽<tspan x="1197" dy="32">앞발바닥</tspan></text>
+                                        <text x="1328" y="294">오른쪽<tspan x="1328" dy="32">앞발바닥</tspan></text>
+                                    </g>
+                                </svg>
+                            </svg>
                     <figcaption>전극 부착 위치(개·고양이)</figcaption>
                 </figure>
-                <p class="manual-inline-note"><mark class="inline-note-highlight"><span aria-hidden="true">💡</span><strong>접촉 상태가 좋지 않을 때</strong>
-                    신호가 나타나지 않거나 불안정하면 전극을 재부착하고, 필요 시 젤을 추가하여 접촉 상태를 안정화합니다.</mark></p>
+                <div class="notice notice--warning">
+                    <span class="notice__icon" aria-hidden="true">💡</span>
+                    <div class="notice__body">
+                        <p class="notice__title">접촉 상태가 좋지 않을 때</p>
+                        <p>신호가 나타나지 않거나 불안정하면 전극을 재부착하고, 필요 시 젤을 추가하여 접촉 상태를 안정화합니다.</p>
+                    </div>
+                </div>
                 </section>
                 <section class="doc-section" id="app-install">
                     <h3 id="optional-setup">2) 앱 설치 및 권한 허용</h3>
-                    <p class="app-install-intro"><strong>여기부터는 VetWiz 앱 사용법입니다.</strong> <a href="#usage">사용방법</a>의 <a href="#app-install">앱 설치 및 권한 허용</a>부터 <a href="#settings">환경설정</a>까지 VetWiz-ECG 전용 <strong>VetWiz 앱</strong>의
+                    <p class="app-install-intro"><strong>여기부터는 VetWiz 앱 사용법입니다.</strong> <a href="#usage">애플리케이션 사용법</a>의 <a href="#app-install">앱 설치 및 권한 허용</a>부터 <a href="#settings">환경설정</a>까지 VetWiz-ECG 전용 <strong>VetWiz 앱</strong>의
                         화면별 사용 방법을 실제 사용 순서대로 정리했습니다.</p>
                 <ol class="steps">
                     <li>
@@ -338,13 +524,15 @@
                             <img class="app-install-icon" src="../../../images/vetwiz/vetwiz-app-icon.png" width="240" height="240" alt="VetWiz 앱 아이콘">
                             <ul>
                                 <li><strong>지원 OS:</strong> Android</li>
-                                <li><a class="app-download-logo" href="https://play.google.com/store/apps/details?id=com.neurowiztek.vetwiz&amp;pcampaignid=web_share"><img src="../../../images/vetwiz/google-play-logo.png" width="193" height="58" alt="Google Play"><strong>지금 바로 다운로드 하세요</strong></a></li>
+                                <li><strong>앱 다운로드:</strong>
+                                    <a href="https://play.google.com/store/apps/details?id=com.neurowiztek.vetwiz&amp;pcampaignid=web_share">Google Play 바로가기</a></li>
                             </ul>
                         </div>
                     </li>
                     <li>
                         <span class="step-title">접근 권한 허용</span>
-                        앱을 실행하고 블루투스·저장 공간 등 필수 접근 권한을 허용합니다. 카메라·알림은 선택 권한으로, 허용하지 않아도 해당 기능 외에는 사용할 수 있습니다.
+                        앱을 실행하고 블루투스·저장 공간 등 <strong>[필수 접근 권한]</strong>을 허용합니다.<br>
+                        카메라·알림은 선택 권한으로, 허용하지 않아도 해당 기능 외에는 사용할 수 있습니다.
                         <figure class="doc-figure">
                             <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-permission.png"
                                 alt="필수 접근 권한(블루투스 정보, 저장 공간)과 선택적 접근 권한(카메라, 알림)을 안내하는 화면">
@@ -375,8 +563,6 @@
                         <li>
                             <span class="step-title">구독 플랜 신규 등록 &amp; 변경</span>
                             <strong>[설정] - [구독 설정]</strong>에서 구독을 변경하거나 새로 등록할 수 있습니다. 구독 요금과 결제는 Google Play 결제 화면에 표시되는 내용을 기준으로 합니다.
-                            <p class="manual-inline-note manual-inline-note--info"><mark class="inline-note-highlight"><span aria-hidden="true">🔒</span><strong>구독이 필요한 기능</strong>
-                                기기 연결·실시간 측정, 프로필 등록·수정·삭제, 리포트 내보내기는 기본 기능 구독 후 이용할 수 있습니다. 등록한 동물과 지난 측정 기록은 구독 없이도 볼 수 있습니다.</mark></p>
                             <div class="shot-grid shot-slider" tabindex="0" role="group" aria-label="구독 설정 화면 모음">
                                 <figure>
                                     <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-subscription-settings.png"
@@ -394,6 +580,13 @@
                                     <figcaption>구독 이용 중 화면</figcaption>
                                 </figure>
                             </div>
+                            <div class="notice notice--danger subscription-notice">
+                                <span class="notice__icon" aria-hidden="true">🔒</span>
+                                <div class="notice__body">
+                                    <p class="notice__title">구독이 필요한 기능</p>
+                                    <p>기기 연결·실시간 측정, 프로필 등록·수정·삭제, 리포트 내보내기는 기본 기능 구독 후 이용할 수 있습니다. 등록한 동물과 지난 측정 기록은 구독 없이도 볼 수 있습니다.</p>
+                                </div>
+                            </div>
                         </li>
                         <li>
                             <span class="step-title">기본 정보 등록</span>
@@ -407,7 +600,7 @@
                     </ol>
                 </section>
                 <section class="doc-section" id="app-connect">
-                    <h3>4) 기기연결</h3>
+                    <h3>4) 기기 연결</h3>
                 <ol class="steps">
                     <li>
                         <span class="step-title">기기 추가</span>
@@ -442,7 +635,7 @@
                 </ol>
                 </section>
                 <section class="doc-section" id="profile">
-                    <h3>5) 프로필등록</h3>
+                    <h3>5) 프로필 등록</h3>
                 <ol class="steps">
                     <li>
                         <span class="step-title">프로필 등록 바로가기</span>
@@ -519,22 +712,14 @@
                 </section>
                 <section class="doc-section" id="cautions">
                     <h3>7) 측정 시 주의사항</h3>
-                    <div class="notice notice--warning">
-                        <span class="notice__icon" aria-hidden="true">⚠️</span>
-                        <div class="notice__body">
-                            <p class="notice__title">정확한 측정을 위해</p>
-                            <p>측정 중에는 동물의 움직임을 최소화하고, 전극과 케이블이 떨어지지 않도록 고정합니다. 강한 전기적 노이즈가 있는
-                                환경은 피하고, 기기와 태블릿의 거리를 가깝게 유지합니다.</p>
-                        </div>
-                    </div>
-                    <div class="notice notice--danger">
-                        <span class="notice__icon" aria-hidden="true">🚫</span>
-                        <div class="notice__body">
-                            <p class="notice__title">안전 주의</p>
-                            <p>본 제품은 동물의 심전도 측정을 보조하는 장비입니다. 측정 결과만으로 진단을 확정하지 말고, 이상이 의심되면
-                                반드시 수의사 등 전문가의 판단을 받으시기 바랍니다.</p>
-                        </div>
-                    </div>
+                    <ul>
+                        <li>측정 중에는 동물의 움직임을 최소화합니다.</li>
+                        <li>전극과 케이블이 떨어지지 않도록 고정합니다.</li>
+                        <li>강한 전기적 노이즈가 있는 환경은 피합니다.</li>
+                        <li>기기와 태블릿의 거리를 가깝게 유지합니다.</li>
+                        <li>본 제품은 동물의 심전도 측정을 보조하는 장비입니다. 측정 결과만으로 진단을 확정하지 말고, 이상이 의심되면
+                            반드시 수의사 등 전문가의 판단을 받으시기 바랍니다.</li>
+                    </ul>
                 </section>
                 <section class="doc-section" id="result">
                     <h3>8) 결과 확인</h3>
@@ -553,18 +738,18 @@
                         원하는 데이터를 선택하면 상세 정보를 확인할 수 있습니다.
                         <div class="shot-grid shot-slider" tabindex="0" role="group" aria-label="앱 화면 모음">
                             <figure>
-                                <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/Screenshot_20260701-141959.jpg"
-                                    alt="측정 데이터 상세 정보 화면 1">
+                                <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-result-ecg-detail.png"
+                                    alt="측정 데이터 상세 정보의 심전도 파형 기록 화면">
                                 <figcaption>상세 정보 1</figcaption>
                             </figure>
                             <figure>
-                                <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/Screenshot_20260701-142022.jpg"
-                                    alt="측정 데이터 상세 정보 화면 2">
+                                <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-result-heart-rate.png"
+                                    alt="측정 데이터 상세 정보의 심박수 기록 화면">
                                 <figcaption>상세 정보 2</figcaption>
                             </figure>
                             <figure>
-                                <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/Screenshot_20260701-142031.jpg"
-                                    alt="측정 데이터 상세 정보 화면 3">
+                                <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-result-respiratory-rate.png"
+                                    alt="측정 데이터 상세 정보의 호흡수 기록 화면">
                                 <figcaption>상세 정보 3</figcaption>
                             </figure>
                             <figure>
@@ -589,21 +774,49 @@
                     <h3>9) 보고서 내보내기(PDF)</h3>
                 <p>선택한 데이터의 우측 하단에서 <strong>[보고서 내보내기]</strong>를 누르면 PDF 파일이 생성되어 다운로드할 수 있습니다.</p>
                 <figure class="doc-figure">
-                    <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/Screenshot_20260713-140547_Android System.jpg"
-                        alt="보고서 PDF 다운로드 화면">
+                    <div class="app-shot app-shot-landscape report-export-preview" role="img" aria-label="측정 데이터 상세 정보 화면 위에 열린 PDF 리포트 열기 팝업">
+                        <img src="../../../images/vetwiz/vetwiz-report-detail.png" alt="">
+                        <img class="report-export-popup" src="../../../images/vetwiz/Screenshot_20260713-140547_Android System.jpg" alt="">
+                    </div>
                     <figcaption>보고서 내보내기 — PDF 다운로드</figcaption>
                 </figure>
+                <h4 class="report-example-title"><span aria-hidden="true">📄</span> 동물 심전도(ECG) 검진 보고서 예시</h4>
+                <div class="shot-grid shot-slider report-example-slider" tabindex="0" role="group" aria-label="동물 심전도(ECG) 검진 보고서 PDF 예시, 1~4쪽">
+                    <figure>
+                        <img class="app-shot" src="../../../images/vetwiz/vetwiz-ecg-report-example-1.png"
+                            alt="동물 심전도 검진 보고서 1쪽 — 검진 대상 프로필과 임상 기록">
+                        <figcaption>동물 심전도(ECG) 검진 보고서 PDF 예시 · 1 / 4</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="app-shot" src="../../../images/vetwiz/vetwiz-ecg-report-example-2.png"
+                            alt="동물 심전도 검진 보고서 2쪽 — 심전도 신호 파형">
+                        <figcaption>동물 심전도(ECG) 검진 보고서 PDF 예시 · 2 / 4</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="app-shot" src="../../../images/vetwiz/vetwiz-ecg-report-example-3.png"
+                            alt="동물 심전도 검진 보고서 3쪽 — 분당 심박수, RR 간격, R 피크 진폭">
+                        <figcaption>동물 심전도(ECG) 검진 보고서 PDF 예시 · 3 / 4</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="app-shot" src="../../../images/vetwiz/vetwiz-ecg-report-example-4.png"
+                            alt="동물 심전도 검진 보고서 4쪽 — 분당 호흡수, 비고 및 참고 문헌">
+                        <figcaption>동물 심전도(ECG) 검진 보고서 PDF 예시 · 4 / 4</figcaption>
+                    </figure>
+                </div>
                 </section>
                 <section class="doc-section" id="search">
-                    <h3>10) 검색기능</h3>
+                    <h3>10) 검색 기능</h3>
                 <ol class="steps">
                     <li>
                         <span class="step-title">필터 확인</span>
                         검색 기능에 들어가면 다음과 같은 필터가 표시됩니다.
                         <div class="shot-grid shot-slider" tabindex="0" role="group" aria-label="앱 화면 모음">
                             <figure>
-                                <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/Screenshot_20260713-141933_Vetwiz.jpg"
-                                    alt="검색 필터 화면 1">
+                                <div class="app-shot app-shot-landscape search-shot">
+                                    <div class="search-shot__content">
+                                        <img src="../../../images/vetwiz/Screenshot_20260713-141933_Vetwiz.jpg" alt="검색 필터 화면 1">
+                                    </div>
+                                </div>
                                 <figcaption>검색 필터</figcaption>
                             </figure>
                             <figure>
@@ -617,8 +830,11 @@
                         <span class="step-title">필터 적용</span>
                         찾고자 하는 필터를 선택하면 해당되는 데이터만 표시됩니다.
                         <figure class="doc-figure">
-                            <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/Screenshot_20260713-143517_Vetwiz.jpg"
-                                alt="필터 적용 결과 화면">
+                            <div class="app-shot app-shot-landscape search-shot search-shot--result">
+                                <div class="search-shot__content">
+                                    <img src="../../../images/vetwiz/Screenshot_20260713-143517_Vetwiz.jpg" alt="필터 적용 결과 화면">
+                                </div>
+                            </div>
                             <figcaption>필터 적용 결과</figcaption>
                         </figure>
                     </li>
@@ -628,19 +844,19 @@
                     <h3>11) 환경설정</h3>
                 <p>[설정] 기능에는 다음과 같은 항목이 있습니다.</p>
 
-                <div class="settings-cards" id="settings-cards">
-                    <section class="settings-card" aria-labelledby="settings-card-1">
-                        <h3 id="settings-card-1"><span class="settings-card-number" aria-hidden="true">1</span><span>사용자 기본 정보 설정</span></h3>
+                <ol class="steps" id="settings-cards">
+                    <li class="settings-card">
+                        <h3 id="settings-card-1" class="step-title">사용자 기본 정보 설정</h3>
                         <p>‘사용자 기본 정보 편집’을 누르면 창이 열리며 사용자의 기본 정보를 변경할 수 있습니다.</p>
                         <figure class="doc-figure">
                             <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-login-account-settings.png"
                                 alt="로그인 계정과 사용자 기본 정보 편집 메뉴가 있는 사용자 기본 정보 설정 화면">
                             <figcaption>사용자 기본 정보 설정</figcaption>
                         </figure>
-                    </section>
+                    </li>
 
-                    <section class="settings-card" aria-labelledby="settings-card-2">
-                        <h3 id="settings-card-2"><span class="settings-card-number" aria-hidden="true">2</span><span>구독 설정</span></h3>
+                    <li class="settings-card">
+                        <h3 id="settings-card-2" class="step-title">구독 설정</h3>
                         <p>현재 사용자의 구독 상태 및 결제 내역을 확인할 수 있으며, <strong>[구독 플랜 신규 등록 &amp; 변경]</strong>에서 구독 플랜을
                             신청·변경할 수 있습니다. 구독이 필요한 기능은 <a href="#login-subscription">로그인 및 구독</a>을 참고하세요.</p>
                         <div class="shot-grid shot-slider" tabindex="0" role="group" aria-label="앱 화면 모음">
@@ -655,20 +871,20 @@
                                 <figcaption>구독 플랜 등록·변경</figcaption>
                             </figure>
                         </div>
-                    </section>
+                    </li>
 
-                    <section class="settings-card" aria-labelledby="settings-card-3">
-                        <h3 id="settings-card-3"><span class="settings-card-number" aria-hidden="true">3</span><span>알림 설정</span></h3>
+                    <li class="settings-card">
+                        <h3 id="settings-card-3" class="step-title">알림 설정</h3>
                         <p>푸시 및 심박수 등의 알림을 설정할 수 있습니다.</p>
                         <figure class="doc-figure">
                             <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-settings-notification.png"
                                 alt="푸시 알림, 이상 심박수 감지 시 알림, 장치 연결 끊김 알림, 신규 프로필 등록 완료 알림을 켜고 끄는 알림 설정 화면">
                             <figcaption>알림 설정</figcaption>
                         </figure>
-                    </section>
+                    </li>
 
-                    <section class="settings-card" aria-labelledby="settings-card-4">
-                        <h3 id="settings-card-4"><span class="settings-card-number" aria-hidden="true">4</span><span>소리 설정</span></h3>
+                    <li class="settings-card">
+                        <h3 id="settings-card-4" class="step-title">소리 설정</h3>
                         <p>앱에서 지원하는 소리 기능을 각각 설정할 수 있습니다.</p>
                         <div class="shot-grid shot-slider" tabindex="0" role="group" aria-label="앱 화면 모음">
                             <figure>
@@ -682,20 +898,20 @@
                                 <figcaption>소리 옵션</figcaption>
                             </figure>
                         </div>
-                    </section>
+                    </li>
 
-                    <section class="settings-card" aria-labelledby="settings-card-5">
-                        <h3 id="settings-card-5"><span class="settings-card-number" aria-hidden="true">5</span><span>데이터 저장 위치 및 관리 설정</span></h3>
+                    <li class="settings-card">
+                        <h3 id="settings-card-5" class="step-title">데이터 저장 위치 및 관리 설정</h3>
                         <p>현재 저장 위치를 확인할 수 있으며, 데이터 관리 설정을 할 수 있습니다.</p>
                         <figure class="doc-figure">
                             <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-settings-storage.png"
                                 alt="데이터 저장 위치와 오래된 데이터 자동 삭제 설정이 있는 데이터 저장 위치 및 관리 설정 화면">
                             <figcaption>데이터 저장 위치·관리</figcaption>
                         </figure>
-                    </section>
+                    </li>
 
-                    <section class="settings-card" aria-labelledby="settings-card-6">
-                        <h3 id="settings-card-6"><span class="settings-card-number" aria-hidden="true">6</span><span>심전도 모니터링 환경 설정</span></h3>
+                    <li class="settings-card">
+                        <h3 id="settings-card-6" class="step-title">심전도 모니터링 환경 설정</h3>
                         <p>사용자에게 맞는 화면(라이트·다크 등)과 파형 그래프 색상, 인디케이터 색상 등을 상세하게 설정할 수 있습니다.</p>
                         <div class="shot-grid shot-slider" tabindex="0" role="group" aria-label="앱 화면 모음">
                             <figure>
@@ -714,10 +930,10 @@
                                 <figcaption>텍스트 크기·측정 설정</figcaption>
                             </figure>
                         </div>
-                    </section>
+                    </li>
 
-                    <section class="settings-card" aria-labelledby="settings-card-7">
-                        <h3 id="settings-card-7"><span class="settings-card-number" aria-hidden="true">7</span><span>설정 초기화 및 삭제</span></h3>
+                    <li class="settings-card">
+                        <h3 id="settings-card-7" class="step-title">설정 초기화 및 삭제</h3>
                         <p>우측 상단의 점(⋮)을 누르면 사용자 기본 정보 초기화, 앱 설정 초기화, 계정 및 데이터 삭제를 할 수 있고 개인정보처리방침을 볼 수 있습니다.</p>
                         <figure class="doc-figure">
                             <img class="app-shot app-shot-landscape" src="../../../images/vetwiz/vetwiz-settings-menu.png"
@@ -725,15 +941,21 @@
                             <figcaption>초기화·삭제</figcaption>
                         </figure>
 
-                        <p class="manual-inline-note manual-inline-note--info"><mark class="inline-note-highlight"><span aria-hidden="true">🗑️</span><strong>계정 및 데이터 삭제</strong> 계정과 관련 데이터의 삭제 방법은 <a href="../../vetwiz_account_deletion.html">VetWiz 계정 및 데이터 삭제 안내</a>를,
-                                    개인정보 처리 기준은 <a href="../../vetwiz_personalpolicy.html">개인정보 처리방침</a>을 참고하세요.</mark></p>
-                    </section>
-                </div>
+                        <div class="notice notice--info">
+                            <span class="notice__icon" aria-hidden="true">🗑️</span>
+                            <div class="notice__body">
+                                <p class="notice__title">계정 및 데이터 삭제</p>
+                                <p>계정과 관련 데이터의 삭제 방법은 <a href="../../vetwiz_account_deletion.html">VetWiz 계정 및 데이터 삭제 안내</a>를,
+                                    개인정보 처리 기준은 <a href="../../vetwiz_personalpolicy.html">개인정보 처리방침</a>을 참고하세요.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
                 </section>
             </section>
 
             <section class="doc-section" id="specs">
-                <h2><span class="sec-no">5.</span> 제품 사양</h2>
+                <h2><span class="sec-no">5</span> 제품 사양</h2>
                 <div class="table-wrapper">
                     <table class="spec-table">
                         <tbody>
@@ -771,7 +993,13 @@
                     <li><span class="step-title">충전 중 확인</span>충전 시 LED 표시등이 흰색으로 표시됩니다.</li>
                     <li><span class="step-title">완충 확인</span>LED 표시등이 꺼지면 완충 상태입니다.</li>
                 </ol>
-                <p class="manual-inline-note manual-inline-note--info"><mark class="inline-note-highlight"><span aria-hidden="true">🔋</span><strong>배터리 관리</strong> 장시간 측정 전에는 배터리를 충분히 충전하고, 장기간 보관 시에는 주기적으로 충전하여 과방전을 방지합니다.</mark></p>
+                <div class="notice notice--info">
+                    <span class="notice__icon" aria-hidden="true">🔋</span>
+                    <div class="notice__body">
+                        <p class="notice__title">배터리 관리</p>
+                        <p>장시간 측정 전에는 배터리를 충분히 충전하고, 장기간 보관 시에는 주기적으로 충전하여 과방전을 방지합니다.</p>
+                    </div>
+                </div>
                 </section>
                 <section class="doc-section" id="led">
                     <h3>2) 상태 표시(LED) 안내</h3>
@@ -807,22 +1035,8 @@
                 </section>
             </section>
 
-            <section class="doc-section" id="faq">
-                <h2><span class="sec-no">6.</span> 자주 묻는 질문</h2>
-                <div class="faq-pair">
-                    <h3><span>Q.</span><span>측정 데이터는 어디에서 확인하나요?</span></h3>
-                    <p><strong>A.</strong><span>측정 데이터 리스트에서 저장된 데이터를 확인하고, 데이터를 선택하면 상세 정보를 볼 수 있습니다.</span></p>
-                </div>
-                <div class="faq-pair">
-                    <h3><span>Q.</span><span>보고서를 PDF로 저장할 수 있나요?</span></h3>
-                    <p><strong>A.</strong><span>데이터 상세 화면 우측 하단의 <strong>[보고서 내보내기]</strong>를 누르면 PDF 파일을 생성·다운로드할 수 있습니다.</span></p>
-                </div>
-                <div class="faq-pair">
-                    <h3><span>Q.</span><span>데이터 저장 위치를 바꿀 수 있나요?</span></h3>
-                    <p><strong>A.</strong><span><strong>[설정] - [데이터 저장 위치 및 관리 설정]</strong>에서 현재 저장 위치를 확인하고 데이터 관리 설정을 변경할 수 있습니다.</span></p>
-                </div>
-                <section class="doc-section" id="troubleshooting">
-                    <h3>1) 문제 해결</h3>
+            <section class="doc-section" id="troubleshooting">
+                <h2><span class="sec-no">6</span> 문제 해결</h2>
                 <div class="table-wrapper">
                     <table>
                         <thead>
@@ -851,22 +1065,36 @@
                             <tr>
                                 <td>데이터 저장 오류</td>
                                 <td>저장 공간 부족</td>
-                                <td>불필요한 파일을 삭제하거나 저장 위치를 변경하세요.</td>
+                                <td>기기의 불필요한 파일을 삭제해 저장 공간을 확보한 뒤 다시 저장하세요.</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+                <section class="doc-section" id="faq">
+                    <h3>1) 자주 묻는 질문</h3>
+                    <div class="faq-pair">
+                        <h3><span>Q.</span><span>측정 데이터는 어디에서 확인하나요?</span></h3>
+                        <p><strong>A.</strong><span>측정 데이터 리스트에서 저장된 데이터를 확인하고, 데이터를 선택하면 상세 정보를 볼 수 있습니다.</span></p>
+                    </div>
+                    <div class="faq-pair">
+                        <h3><span>Q.</span><span>보고서를 PDF로 저장할 수 있나요?</span></h3>
+                        <p><strong>A.</strong><span>데이터 상세 화면 우측 하단의 <strong>[보고서 내보내기]</strong>를 누르면 PDF 파일을 생성·다운로드할 수 있습니다.</span></p>
+                    </div>
+                    <div class="faq-pair">
+                        <h3><span>Q.</span><span>데이터 저장 위치는 어디에서 확인하나요?</span></h3>
+                        <p><strong>A.</strong><span><strong>[설정] - <a href="#settings-card-5">[데이터 저장 위치 및 관리 설정]</a></strong>에서 현재 데이터 저장 경로를 확인할 수 있습니다. 화면 예시의 저장 경로는 <code>내부 저장소/Download/Vetwiz</code>입니다.</span></p>
+                    </div>
                 </section>
             </section>
 
             <section class="doc-section" id="contact">
-                <h2><span class="sec-no">7.</span> 고객지원 및 문의</h2>
+                <h2><span class="sec-no">7</span> 고객지원 및 문의</h2>
                 <ul>
                     <li><strong>기술 지원:</strong> <a href="mailto:office@neurowiztek.com">office@neurowiztek.com</a></li>
-                    <li><strong>전화:</strong> <a href="tel:+820232920502">+82-02-3292-0502</a></li>
+                    <li><strong>전화:</strong> <a href="tel:+82232920502">(+82) 02-3292-0502</a></li>
                     <li><strong>운영 시간:</strong> 평일 09:00 ~ 18:00 (한국 표준시)</li>
-                    <li><strong>공식 웹사이트:</strong> <a href="https://www.neurowiztek.com" target="_blank"
-                            rel="noopener">https://www.neurowiztek.com</a></li>
+                    <li><strong>공식 웹사이트:</strong> <a href="http://www.neurowiztek.com/" target="_blank"
+                            rel="noopener">http://www.neurowiztek.com/</a></li>
                 </ul>
             </section>
 
