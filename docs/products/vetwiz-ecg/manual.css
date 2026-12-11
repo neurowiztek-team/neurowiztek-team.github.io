@@ -811,8 +811,9 @@ figure.power-demo {
 
 .power-demo__screen {
     display: block;
-    width: 100%;
+    width: 95%;
     height: auto;
+    margin-inline: auto;
     overflow: hidden;
 }
 
