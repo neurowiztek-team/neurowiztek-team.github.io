@@ -592,10 +592,6 @@ figure.product-overview-image {
 
 
 
-#faq > h2 + .faq-pair {
-    margin-top: calc(2 * var(--space-md));
-}
-
 
 
 
