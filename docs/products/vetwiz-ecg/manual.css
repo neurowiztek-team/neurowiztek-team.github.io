@@ -381,6 +381,20 @@ figure.product-overview-image {
 }
 
 
+.electrode-placement-labels {
+    fill: #14519f;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.electrode-placement-label--sig {
+    fill: #218000;
+}
+
+.electrode-placement-label--gnd {
+    fill: #b54c00;
+}
+
 @media screen {
     .electrode-placement-figure {
         position: relative;
