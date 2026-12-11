@@ -295,10 +295,8 @@ figure.product-overview-image {
 
 .product-overview-image > .doc-image {
     width: 100%;
-    height: auto;
     margin: 0 auto;
-    border: 0;
-    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
 }
 
 .quickstart-preparation {
