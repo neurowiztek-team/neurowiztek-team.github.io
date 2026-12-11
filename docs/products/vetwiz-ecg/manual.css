@@ -826,12 +826,11 @@ figure.product-overview-image {
 
 #login-subscription .subscription-notice {
     margin-block: 1.5rem;
-    color: #a31427;
     font-size: .9em;
 }
 
-#login-subscription .subscription-notice .notice__title {
-    color: inherit;
+#login-subscription .subscription-notice strong {
+    color: #b0182b;
 }
 
 figure.power-demo {
