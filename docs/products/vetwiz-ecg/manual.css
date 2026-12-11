@@ -249,7 +249,7 @@
     overflow: hidden;
 }
 
-.profile-selection-shot img {
+.profile-selection-shot svg {
     display: block;
     width: 100%;
     height: auto;
