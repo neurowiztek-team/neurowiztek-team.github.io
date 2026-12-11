@@ -295,7 +295,7 @@
 
 figure.product-overview-image {
     width: min(88%, 704px);
-    margin: var(--space-md) auto var(--space-lg);
+    margin: var(--space-xl) auto var(--space-lg);
 }
 
 .product-overview-image > .doc-image {
