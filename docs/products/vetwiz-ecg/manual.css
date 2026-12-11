@@ -676,6 +676,33 @@ figure.product-overview-image {
     background: #000;
 }
 
+.search-shot {
+    overflow: hidden;
+}
+
+.search-shot__content {
+    aspect-ratio: 1340 / 700;
+    overflow: hidden;
+}
+
+.search-shot--result .search-shot__content {
+    aspect-ratio: 1206 / 916;
+}
+
+.search-shot__content img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Reuse the clean VetWiz navigation bar from the following search screenshot. */
+.search-shot::after {
+    content: "";
+    display: block;
+    aspect-ratio: 1340 / 100;
+    background: url("../../../images/vetwiz/Screenshot_20260713-143454_Vetwiz.jpg") center bottom / 100% auto no-repeat;
+}
+
 .report-export-preview > img {
     display: block;
     width: 100%;
