@@ -670,29 +670,6 @@ figure.product-overview-image {
 }
 
 
-.app-download-logo {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px 1em;
-    width: fit-content;
-    max-width: 100%;
-    vertical-align: middle;
-}
-
-.app-download-logo img {
-    display: block;
-    width: min(100%, 140px);
-    height: auto;
-    margin-inline-start: -18px;
-    clip-path: inset(0 0 0 12.8%);
-}
-
-
-.app-download-logo > strong {
-    font-size: 0.9375rem;
-}
-
 .report-export-preview {
     position: relative;
     aspect-ratio: 1340 / 800;
