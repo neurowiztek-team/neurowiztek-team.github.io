@@ -18,6 +18,9 @@
         h1 { color: #333; }
         .app-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
         .app-card { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 170px; }
+        @media (694px <= width < 1090px) {
+            .app-grid { max-width: 566px; margin-inline: auto; }
+        }
         .app-card > :is(img, .app-icon) { width: 96px; height: 96px; object-fit: cover; border-radius: 22px; background: #fff; border: 1px solid #e3e6ee; box-shadow: 0 8px 18px rgba(0,0,0,0.15); }
         .app-name { font-weight: 700; color: #333; font-size: 1rem; }
         .app-links { margin-top: auto; display: flex; flex-direction: column; gap: 8px; width: 100%; }
@@ -62,7 +65,7 @@
                     <a class="secondary" href="./docs/products/signalwiz/manual.html">상세 설명서</a>
                 </div>
             </div>
-            <div class="app-card">
+            <div class="app-card" id="vetwiz-ecg-card">
                 <img src="./images/logo/VetWiz 아이콘-01.jpg" alt="VetWiz ECG 로고">
                 <span class="app-name">VetWiz ECG<br>: 반려동물용</span>
                 <div class="app-links">
@@ -80,7 +83,7 @@
                     <a class="secondary" href="./docs/products/vetwiz-ecg-lab/manual.html">상세 설명서</a>
                 </div>
             </div>
-            <div class="app-card">
+            <div class="app-card" id="vetwiz-eeg-card">
                 <img src="./assets/images/vetwiz-eeg/manual/00_app_icon.png" alt="VetWiz EEG 로고">
                 <span class="app-name">VetWiz EEG</span>
                 <div class="app-links">
@@ -91,6 +94,18 @@
         </div>
     </div>
     <script>
+        const compactProductGrid = matchMedia('(694px <= width < 1090px)');
+        const productGrid = document.getElementById('grid');
+        const ecgCard = document.getElementById('vetwiz-ecg-card');
+        const eegCard = document.getElementById('vetwiz-eeg-card');
+
+        function arrangeProductCards() {
+            productGrid.insertBefore(eegCard, compactProductGrid.matches ? ecgCard : null);
+        }
+
+        compactProductGrid.addEventListener('change', arrangeProductCards);
+        arrangeProductCards();
+
         (function () {
             var idx = [
                 { t: "MeasureWiz 간편 안내", p: "MeasureWiz", u: "./docs/products/measurewiz/quick-guide.html", k: "measurewiz 간편 quick start 시작 측정" },
