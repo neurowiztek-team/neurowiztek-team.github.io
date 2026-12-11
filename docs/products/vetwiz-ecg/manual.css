@@ -90,6 +90,11 @@
         margin: 0 auto var(--space-xs);
     }
 
+    .document-quick-guide #steps :is(.app-shot, .shot-slider) {
+        width: 100%;
+        max-width: 100%;
+    }
+
     .shot-slider-controls {
         display: flex;
         justify-content: center;
