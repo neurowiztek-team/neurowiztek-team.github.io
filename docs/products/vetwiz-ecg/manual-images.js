@@ -270,9 +270,14 @@ if (chapterContainer) {
     });
 
     const toc = document.querySelector('[data-scroll-toc="manual"]');
-    const tocEntries = Array.from(toc.querySelectorAll('a[href^="#"]'), (link) => ({
+    toc.querySelectorAll('summary[data-chapter]').forEach((summary) => {
+        summary.addEventListener('click', () => {
+            if (!summary.parentElement.open) goToChapter(summary.dataset.chapter);
+        });
+    });
+    const tocEntries = Array.from(toc.querySelectorAll('a[href^="#"], summary[data-chapter]'), (link) => ({
         link,
-        target: document.getElementById(link.hash.slice(1))
+        target: document.getElementById((link.dataset.chapter || link.hash).slice(1))
     }));
     const header = document.querySelector('.doc-header');
     let lastReadingWheel = -Infinity;
