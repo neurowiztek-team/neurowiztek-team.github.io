@@ -178,7 +178,7 @@
     transform: translateY(-50%);
 }
 
-.manual-toc-group:has(a.is-active) > summary::before {
+.manual-toc-group:has(.is-active) > summary::before {
     border-inline-start-color: currentColor;
 }
 
@@ -204,7 +204,7 @@
 
 
 .document-manual .doc-toc nav > ol > li > a.is-active,
-.manual-toc-group:has(a.is-active) > summary {
+.manual-toc-group:has(.is-active) > summary {
     color: var(--color-primary-dark);
     background: var(--color-primary-soft);
     border-inline-start-color: var(--color-primary);
@@ -854,6 +854,11 @@ figure.power-demo {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
     gap: var(--space-xs);
     margin-bottom: var(--space-sm);
+}
+
+.power-demo__stages .btn {
+    justify-content: center;
+    text-align: center;
 }
 
 .power-demo__stages .btn[aria-pressed="true"] {
