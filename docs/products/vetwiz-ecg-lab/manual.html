@@ -17,9 +17,11 @@
     <link rel="stylesheet" href="../../shared/css/docs-base.css">
     <link rel="stylesheet" href="../../shared/css/docs-components.css">
     <link rel="stylesheet" href="../../shared/css/docs-print.css">
+    <link rel="stylesheet" href="screenshots.css">
+    <link rel="stylesheet" href="manual.css">
 </head>
 
-<body class="docs-page product-signalwiz document-manual">
+<body class="docs-page product-vetwiz-ecg document-manual">
     <a class="skip-link" href="#main">본문 바로가기</a>
 
     <!-- ═══════════ 공통 헤더 ═══════════ -->
@@ -54,12 +56,39 @@
                 <summary class="doc-toc__summary">목차</summary>
                 <nav aria-label="문서 목차">
                     <ol>
-                        <li><a href="#overview">제품 개요</a></li>
-                        <li><a href="#connect">블루투스 연결</a></li>
-                        <li><a href="#monitor">실시간 모니터링</a></li>
-                        <li><a href="#record">녹화 및 CSV 저장</a></li>
-                        <li><a href="#troubleshooting">문제 해결</a></li>
-                        <li><a href="#contact">고객지원</a></li>
+                        <li><a href="#overview">1. 제품 개요</a></li>
+                        <li><a href="#components">2. 제품 구성</a></li>
+                        <li>
+                            <details class="manual-toc-group">
+                                <summary data-chapter="#preparation">3. 사용 전 준비</summary>
+                                <ul>
+                                    <li><a href="#power-on">1) 전원 켜기</a></li>
+                                    <li><a href="#placement">2) 전극 부착</a></li>
+                                    <li><a href="#connect">3) 기기 연결</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li>
+                            <details class="manual-toc-group">
+                                <summary data-chapter="#usage">4. 애플리케이션 사용법</summary>
+                                <ul>
+                                    <li><a href="#monitor">1) 실시간 모니터링</a></li>
+                                    <li><a href="#record">2) 녹화 및 CSV 저장</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li>
+                            <details class="manual-toc-group">
+                                <summary data-chapter="#specs">5. 제품 사양</summary>
+                                <ul>
+                                    <li><a href="#charging">1) 충전 및 배터리 관리</a></li>
+                                    <li><a href="#led">2) 상태 표시(LED) 안내</a></li>
+                                    <li><a href="#care">3) 세척 및 보관</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        <li><a href="#troubleshooting">6. 문제 해결</a></li>
+                        <li><a href="#contact">7. 고객지원 및 문의</a></li>
                     </ol>
                 </nav>
             </details>
@@ -67,54 +96,281 @@
         <main class="doc-main" id="main">
             <section class="doc-hero">
                 <h1>VetWiz ECG: 실험동물용 상세 사용설명서</h1>
-                <p>장비 연결부터 실시간 심전도 확인, 측정 데이터 저장까지 안내합니다.</p>
-                <div class="doc-hero__meta"><span>블루투스</span><span>1채널 ECG</span><span>CSV 저장</span></div>
+                <p>VetWiz-ECG는 동물의 심전도(ECG)를 측정·분석하는 시스템입니다. 측정기 본체와 전용 VetWiz 앱으로 신호를 측정·녹화하고 결과를 확인합니다.</p>
+                <div class="doc-hero__meta"><span>동물 심전도(ECG) 측정</span><span>Bluetooth 5.0</span><span>전용 앱 ㅣ VetWiz-ECG : 실험동물용</span></div>
             </section>
             <section class="doc-section" id="overview">
                 <h2><span class="sec-no">1</span> 제품 개요</h2>
-                <p>실험동물용 VetWiz ECG는 대응 장비에서 수신한 1채널 심전도 신호를 모니터링하고 CSV로 저장합니다. 모바일 앱은 <strong>SignalWiz KNU</strong>로 표시됩니다.</p>
-            </section>
-            <section class="doc-section" id="connect">
-                <h2><span class="sec-no">2</span> 블루투스 연결</h2>
-                <ol class="steps">
-                    <li><span class="step-title">기기 검색</span>측정 장비의 전원을 켜고 블루투스 화면에서 <strong>기기 검색 시작</strong>을 누릅니다.</li>
-                    <li><span class="step-title">등록 및 연결</span>처음 쓰는 장비는 <strong>검색된 기기</strong>에서 선택해 등록합니다. <strong>등록된 기기</strong>에서 장비를 다시 선택하면 연결됩니다.</li>
-                    <li><span class="step-title">모니터 열기</span>하단의 <strong>모니터</strong> 탭에서 CH1 실시간 파형을 확인합니다.</li>
-                </ol>
-            </section>
-            <section class="doc-section" id="monitor">
-                <h2><span class="sec-no">3</span> 실시간 모니터링</h2>
+                <p>VetWiz ECG는 마우스·토끼 등 실험동물의 심전도를 측정하는 휴대형 장비입니다. 블루투스로 전송된 1채널 파형을 앱에서 실시간으로 확인하고 CSV로 저장할 수 있습니다.</p>
+                <img class="doc-image" src="../../../assets/images/vetwiz-ecg-lab/hero.png"
+                    width="1536" height="1024" alt="VetWiz-ECG 실험동물용 측정기, 전극 케이블, 앱 화면 및 CSV 저장 예시">
                 <ul>
-                    <li><strong>파형 및 Vpp</strong> · 모니터에서 CH1 심전도 파형과 피크투피크 전압(Vpp)을 확인합니다.</li>
-                    <li><strong>Y축 표시 범위</strong> · 파형 왼쪽의 µV 라벨을 눌러 표시 범위를 조정합니다. 값 하나를 입력하면 위아래 대칭(±값)으로 표시됩니다.</li>
-                    <li><strong>전극 접촉</strong> · <strong>Z 측정</strong>을 눌러 접촉 임피던스를 확인합니다. 확인을 마치면 같은 버튼을 다시 눌러 정상 모드로 돌아갑니다.</li>
+                    <li>마우스·토끼 등 실험동물의 심전도 측정용 휴대형 의료 임상장비</li>
+                    <li>SIG·REF·GND 전극을 사용하는 1채널 ECG 측정</li>
+                    <li>채널당 1,000 SPS 샘플링과 24비트 분해능</li>
+                    <li>블루투스 5.0으로 전용 앱에서 실시간 파형 확인 및 측정 데이터 CSV 저장</li>
+                    <li>USB Type-C 충전식</li>
                 </ul>
+                <h3>주요 기능 요약</h3>
+                <div class="card-grid">
+                    <div class="card"><h4>블루투스 연결</h4><p>앱에서 측정기를 검색하고 등록해 연결합니다.</p></div>
+                    <div class="card"><h4>실시간 ECG 모니터링</h4><p>1채널 심전도 파형과 Vpp를 확인합니다.</p></div>
+                    <div class="card"><h4>임피던스 측정</h4><p>Z 측정으로 전극의 접촉 상태를 확인합니다.</p></div>
+                    <div class="card"><h4>파형 표시 범위 조정</h4><p>Y축 표시 범위를 조정해 파형을 확인합니다.</p></div>
+                    <div class="card"><h4>녹화 시간 설정</h4><p>녹화 시간을 지정하거나 수동으로 종료합니다.</p></div>
+                    <div class="card"><h4>CSV 파일 저장</h4><p>측정 데이터를 CSV 파일로 저장합니다.</p></div>
+                </div>
             </section>
-            <section class="doc-section" id="record">
-                <h2><span class="sec-no">4</span> 녹화 및 CSV 저장</h2>
-                <ol class="steps">
-                    <li><span class="step-title">녹화 시간 설정</span>시계 아이콘을 눌러 녹화 시간을 설정합니다. 지정 시간이 지나면 자동으로 종료·저장됩니다. <strong>무제한</strong>에서는 직접 중지합니다.</li>
-                    <li><span class="step-title">저장 시작 및 중지</span><strong>저장 시작</strong>을 누릅니다. 지정 시간이 있으면 남은 시간이, 무제한이면 REC 경과 시간이 표시됩니다. 수동으로 마치려면 <strong>저장 중지</strong>를 누릅니다.</li>
-                    <li><span class="step-title">CSV 확인</span>Android 파일 앱에서 <code>내부 저장소/Download/Signalwiz mobile</code>을 열어 저장된 CSV를 확인합니다.</li>
-                </ol>
-                <p>CSV에는 <code>Timestamp</code>, <code>Ch1</code>, <code>aux1</code> 열이 포함됩니다. 저장 데이터의 샘플링 속도는 1,000 SPS입니다.</p>
-            </section>
-            <section class="doc-section" id="troubleshooting">
-                <h2><span class="sec-no">5</span> 문제 해결</h2>
-                <div class="notice notice--warning">
+            <section class="doc-section" id="components">
+                <h2><span class="sec-no">2</span> 제품 구성</h2>
+                <h3 class="components-heading">1) 기본 구성품</h3>
+                <p class="components-intro">제품 상자를 열어 아래 구성품이 모두 들어 있는지 확인해 주세요.</p>
+                <div class="doc-image components-photo">
+                    <img src="../../../assets/images/vetwiz-ecg-lab/components.png" width="1318" height="738"
+                        loading="lazy" alt="왼쪽부터 VetWiz-ECG 본체, 스냅 전극 케이블, 3M 전극 패드">
+                </div>
+                <div class="card-grid components-cards">
+                    <div class="card"><h4>VetWiz-ECG 본체</h4><p>ECG 측정 기기 본체 · 1개</p></div>
+                    <div class="card"><h4>스냅 전극 케이블</h4><p>0.9 m · 3개</p></div>
+                    <div class="card"><h4>3M 전극 패드</h4><p>2225H · 30개</p></div>
+                </div>
+                <div class="notice notice--danger">
                     <span class="notice__icon" aria-hidden="true">⚠️</span>
                     <div class="notice__body">
-                        <p class="notice__title">장비가 검색되지 않을 때</p>
-                        <p>장비 전원과 모바일 기기의 블루투스 상태를 확인한 뒤 다시 검색합니다.</p>
+                        <p class="notice__title">구성품 누락 시</p>
+                        <p>구성품이 누락되었거나 손상된 경우, 임의로 사용하지 말고 구입처 또는 <a href="#contact">고객지원</a>으로 문의해 주세요.</p>
                     </div>
                 </div>
+            </section>
+            <section class="doc-section" id="preparation">
+                <h2><span class="sec-no">3</span> 사용 전 준비</h2>
+                <section class="doc-section" id="power-on">
+                    <h3>1) 전원 켜기</h3>
+                    <p>충전된 측정기 본체의 슬라이드 스위치를 밀어 전원을 켭니다.</p>
+                    <figure class="doc-figure power-demo" data-stage="1">
+                            <svg class="power-demo__screen" viewBox="0 0 1400 860" role="img"
+                                aria-label="VetWiz-ECG 본체의 전원 스위치를 오른쪽으로 밀고 LED 점멸을 확인하는 시연">
+                                <defs>
+                                    <linearGradient id="power-demo-shadow-fade" gradientUnits="userSpaceOnUse" x1="0" x2="160" y1="0" y2="0">
+                                        <stop stop-color="white" stop-opacity="0"/>
+                                        <stop offset=".45" stop-color="white" stop-opacity=".5"/>
+                                        <stop offset="1" stop-color="white"/>
+                                    </linearGradient>
+                                    <mask id="power-demo-shadow" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1400">
+                                        <rect width="1400" height="1400" fill="url(#power-demo-shadow-fade)"/>
+                                    </mask>
+                                    <clipPath id="power-demo-switch"><path d="M1092 791 Q1094 770 1119 758 L1188 728 Q1209 720 1212 743 L1202 809 Q1198 825 1179 833 L1120 858 Q1093 868 1092 850 Z"/></clipPath>
+                                </defs>
+                                <rect width="1400" height="860" fill="white"/>
+                                <g class="power-demo__camera">
+                                    <image id="power-demo-device" href="../../../images/vetwiz/[뉴로위즈텍] 그래픽 요소 원본_대지 1.png" width="1400" height="1400" mask="url(#power-demo-shadow)"/>
+                                    <g class="power-demo__switch">
+                                        <path d="M1092 791 Q1094 770 1119 758 L1188 728 Q1209 720 1212 743 L1202 809 Q1198 825 1179 833 L1120 858 Q1093 868 1092 850 Z" fill="#444851"/>
+                                        <g class="power-demo__switch-motion"><use href="#power-demo-device" clip-path="url(#power-demo-switch)"/></g>
+                                    </g>
+                                    <g class="power-demo__direction" fill="#184c95">
+                                        <ellipse cx="1152" cy="799" rx="87" ry="86" fill="none" stroke="#184c95" stroke-width="7"/>
+                                        <path d="M1090 917 H1205 V899 L1240 926 L1205 953 V935 H1090 Z"/>
+                                    </g>
+                                    <g class="power-demo__led">
+                                        <ellipse cx="922" cy="637" rx="116" ry="68" fill="none" stroke="#cf2841" stroke-width="6"/>
+                                        <g class="power-demo__light" fill="white" stroke="#819ab8" stroke-width="4">
+                                            <ellipse cx="862" cy="660" rx="12" ry="8"/>
+                                            <ellipse cx="972" cy="615" rx="12" ry="8"/>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                            <figcaption class="power-demo__caption" aria-live="polite">1. 본체 전체를 확인합니다.</figcaption>
+                            <div class="power-demo__controls" hidden>
+                                <div class="power-demo__stages" role="group" aria-label="전원 켜기 시연 단계">
+                                    <button type="button" class="btn btn--outline" data-caption="1. 본체 전체를 확인합니다.">1. 본체 전체 보기</button>
+                                    <button type="button" class="btn btn--outline" data-caption="2. 본체 앞면의 전원 스위치를 확인합니다.">2. 스위치 위치 확대</button>
+                                    <button type="button" class="btn btn--outline" data-caption="3. 전원 스위치를 오른쪽으로 밉니다.">3. 스위치를 오른쪽으로 밀기</button>
+                                    <button type="button" class="btn btn--outline" data-caption="4. 살짝 줌아웃하여 상단 LED의 점멸을 확인합니다.">4. LED 점멸 확인</button>
+                                </div>
+                                <button type="button" class="btn btn--outline" data-power-replay>다시 보기</button>
+                                <button type="button" class="btn btn--outline" data-power-play>재생</button>
+                            </div>
+                        </figure>
+                </section>
+                <section class="doc-section" id="placement">
+                    <h3>2) 전극 부착</h3>
+                    <p><strong>SIG</strong>(좌측 뒤쪽 발바닥) · <strong>GND</strong>(좌측 앞쪽 발바닥) · <strong>REF</strong>(우측 앞쪽 발바닥) 위치에 전극을 발바닥과 밀착되도록 부착합니다.</p>
+                    <figure class="doc-figure">
+                        <img class="doc-image" src="../../../assets/images/vetwiz-ecg-lab/manual/mouse-electrode-placement.png"
+                            width="960" height="460" loading="lazy"
+                            alt="마우스 전극 부착 위치. SIG는 왼쪽 뒷발바닥, GND는 왼쪽 앞발바닥, REF는 오른쪽 앞발바닥에 표시되어 있습니다.">
+                        <figcaption>마우스 전극 부착 위치와 본체 포트 표기</figcaption>
+                    </figure>
+                    <figure class="doc-figure placement-demo">
+                        <video class="doc-image" controls muted playsinline preload="metadata" width="1280" height="720"
+                            aria-label="전극 패드 부착 6단계 시연"
+                            src="../../../assets/images/vetwiz-ecg-lab/manual/electrode-placement.mp4"></video>
+                        <figcaption>전극 패드 부착 6단계</figcaption>
+                        <div class="power-demo__controls" hidden>
+                            <div class="power-demo__stages" role="group" aria-label="전극 패드 부착 단계">
+                                <button type="button" class="btn btn--outline" data-start="0">1. 본체에 케이블 연결</button>
+                                <button type="button" class="btn btn--outline" data-start="11">2. 전극 패드 준비</button>
+                                <button type="button" class="btn btn--outline" data-start="16.26">3. 패드에 케이블 연결</button>
+                                <button type="button" class="btn btn--outline" data-start="21.15">4. 보호필름 제거</button>
+                                <button type="button" class="btn btn--outline" data-start="26.17">5. 측정 대상 준비</button>
+                                <button type="button" class="btn btn--outline" data-start="30.69">6. 전극 패드 부착</button>
+                            </div>
+                            <button type="button" class="btn btn--outline" data-placement-replay>다시 보기</button>
+                        </div>
+                    </figure>
+                </section>
+                <section class="doc-section" id="connect">
+                    <h3>3) 기기 연결</h3>
+                    <ol class="steps">
+                        <li><span class="step-title">기기 검색</span>측정 장비의 전원을 켜고 블루투스 화면에서 <strong>기기 검색 시작</strong>을 누릅니다.
+                            <figure class="doc-figure"><div class="app-shot lab-app-shot"><img src="../../../assets/images/vetwiz-ecg-lab/manual/search.png" width="540" height="1110" loading="lazy" alt="블루투스 탭의 기기 검색 시작 버튼"></div><figcaption>블루투스 탭의 기기 검색 시작 버튼</figcaption></figure>
+                        </li>
+                        <li><span class="step-title">등록 및 연결</span>처음 쓰는 장비는 <strong>검색된 기기</strong>에서 선택해 등록합니다. <strong>등록된 기기</strong>에서 장비를 다시 선택하면 연결됩니다.
+                            <figure class="doc-figure"><div class="app-shot lab-app-shot"><img src="../../../assets/images/vetwiz-ecg-lab/manual/pair.png" width="540" height="1110" loading="lazy" alt="기기를 등록하고 등록된 목록에서 연결하는 화면"></div><figcaption>기기를 등록하고 등록된 목록에서 연결하는 화면</figcaption></figure>
+                        </li>
+                        <li><span class="step-title">모니터 열기</span>하단의 <strong>모니터</strong> 탭에서 CH1 실시간 파형을 확인합니다.
+                            <figure class="doc-figure"><div class="app-shot lab-app-shot"><img src="../../../assets/images/vetwiz-ecg-lab/manual/connected.png" width="540" height="1110" loading="lazy" alt="기기 연결 상태와 하단 모니터 탭"></div><figcaption>기기 연결 상태와 하단 모니터 탭</figcaption></figure>
+                        </li>
+                    </ol>
+                </section>
+            </section>
+            <section class="doc-section" id="usage">
+                <h2><span class="sec-no">4</span> 애플리케이션 사용법</h2>
+                <section class="doc-section" id="monitor">
+                    <h3>1) 실시간 모니터링</h3>
+                    <ul>
+                        <li><strong>파형 및 Vpp</strong> · 모니터에서 CH1 심전도 파형과 피크 투 피크 전압(Vpp)을 확인합니다.
+                            <figure class="doc-figure"><div class="app-shot lab-app-shot"><img src="../../../assets/images/vetwiz-ecg-lab/manual/monitor.png" width="540" height="1110" loading="lazy" alt="CH1 실시간 심전도 파형과 Vpp 표시"></div><figcaption>CH1 실시간 심전도 파형과 Vpp 표시</figcaption></figure>
+                        </li>
+                        <li><strong>Y축 표시 범위</strong> · 파형 왼쪽의 µV 라벨을 눌러 표시 범위를 조정합니다. 값 하나를 입력하면 위아래 대칭(±값)으로 표시됩니다.</li>
+                    </ul>
+                    <figure class="doc-figure"><div class="app-shot lab-app-shot"><img src="../../../assets/images/vetwiz-ecg-lab/manual/impedance.png" width="540" height="1110" loading="lazy" alt="Z 측정 버튼과 전극 접촉 확인 안내"></div><figcaption>Z 측정 버튼과 전극 접촉 확인 안내</figcaption></figure>
+                    <ul>
+                        <li><strong>전극 접촉</strong> · <strong>Z 측정</strong>을 눌러 접촉 임피던스를 확인합니다. 확인을 마치면 같은 버튼을 다시 눌러 정상 모드로 돌아갑니다.</li>
+                    </ul>
+                </section>
+                <section class="doc-section" id="record">
+                    <h3>2) 녹화 및 CSV 저장</h3>
+                    <ol class="steps">
+                        <li><span class="step-title">녹화 시간 설정</span>시계 아이콘을 눌러 녹화 시간을 설정합니다. 지정 시간이 지나면 자동으로 종료·저장됩니다. <strong>무제한</strong>에서는 직접 중지합니다.
+                            <figure class="doc-figure"><div class="app-shot lab-app-shot"><img src="../../../assets/images/vetwiz-ecg-lab/manual/timer.png" width="540" height="1110" loading="lazy" alt="녹화 시간 설정 버튼"></div><figcaption>녹화 시간 설정 버튼</figcaption></figure>
+                        </li>
+                        <li><span class="step-title">저장 시작 및 중지</span>오른쪽 상단의 <strong>[저장]</strong>을 누릅니다. 시간을 지정하면 남은 시간이 표시되고, 무제한으로 설정하면 녹화 경과 시간이 표시됩니다. 수동으로 마치려면 <strong>저장 중지</strong>를 누릅니다.
+                            <figure class="doc-figure"><div class="app-shot lab-app-shot"><img src="../../../assets/images/vetwiz-ecg-lab/manual/recording.png" width="540" height="1110" loading="lazy" alt="녹화 중 남은 시간과 저장 중지 버튼"></div><figcaption>녹화 중 남은 시간과 저장 중지 버튼</figcaption></figure>
+                        </li>
+                        <li><span class="step-title">CSV 확인</span>Android 파일 앱에서 <code>내부 저장소/Download/VetWiz ECG 실험동물용</code>을 열어 저장된 CSV를 확인합니다.
+                            <figure class="doc-figure"><div class="app-shot csv-shot">
+                                    <img src="../../../assets/images/vetwiz-ecg-lab/manual/csv.png" width="338" height="637" loading="lazy" alt="">
+                                    <div class="csv-shot__dialog">
+                                        <strong>11단계 · 저장 위치</strong>
+                                        <p>측정 데이터는 휴대폰 내부 저장소의 ‘Download/VetWiz ECG 실험동물용’ 폴더에 CSV 파일(Timestamp, Ch1)로 저장됩니다.</p>
+                                        <span aria-hidden="true">다음</span>
+                                    </div>
+                                </div><figcaption>CSV 파일 저장 위치 안내</figcaption></figure>
+                        </li>
+                    </ol>
+                    <p>CSV에는 <code>Timestamp</code>, <code>Ch1</code> 열이 포함됩니다. 저장 데이터의 샘플링 속도는 1,000 SPS입니다.</p>
+                </section>
+            </section>
+            <section class="doc-section" id="specs">
+                <h2><span class="sec-no">5</span> 제품 사양</h2>
+                <div class="table-wrapper">
+                    <table class="spec-table">
+                        <tbody>
+                            <tr><th scope="row">측정 신호</th><td>심전도(ECG) 1채널</td></tr>
+                            <tr><th scope="row">전극 구성</th><td>측정(SIG)·기준(REF)·접지(GND) 각 1개</td></tr>
+                            <tr><th scope="row">전원 방식</th><td>슬라이드 스위치</td></tr>
+                            <tr><th scope="row">배터리</th><td>3.7 V, 900 mAh 리튬폴리머</td></tr>
+                            <tr><th scope="row">충전 단자</th><td>USB Type-C (DC 5 V 입력)</td></tr>
+                            <tr><th scope="row">무선 통신</th><td>Bluetooth 5.0</td></tr>
+                            <tr><th scope="row">샘플링 속도</th><td>채널당 1,000 SPS</td></tr>
+                            <tr><th scope="row">분해능</th><td>24비트</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <section class="doc-section" id="charging">
+                    <h3>1) 충전 및 배터리 관리</h3>
+                <ol class="steps">
+                    <li><span class="step-title">케이블 연결</span>USB 충전 케이블의 Type-C 커넥터를 기기의 충전 포트에 연결합니다.</li>
+                    <li><span class="step-title">충전 중 확인</span>충전 중에는 LED 표시등이 흰색으로 점등합니다.</li>
+                    <li><span class="step-title">완충 확인</span>LED 표시등이 꺼지면 완충 상태입니다.</li>
+                </ol>
+                <div class="notice notice--info">
+                    <span class="notice__icon" aria-hidden="true">🔋</span>
+                    <div class="notice__body">
+                        <p class="notice__title">배터리 관리</p>
+                        <p>장시간 측정 전에는 배터리를 충분히 충전하고, 장기간 보관 시에는 주기적으로 충전하여 과방전을 방지합니다.</p>
+                    </div>
+                </div>
+                </section>
+                <section class="doc-section" id="led">
+                    <h3>2) 상태 표시(LED) 안내</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>LED 표시</th>
+                                <th>상태</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>흰색 점등</td>
+                                <td>충전 중</td>
+                            </tr>
+                            <tr>
+                                <td>꺼짐(충전 중일 때)</td>
+                                <td>완충</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                </section>
+                <section class="doc-section" id="care">
+                    <h3>3) 세척 및 보관</h3>
                 <ul>
-                    <li><strong>등록 후 파형이 보이지 않을 때</strong> · 등록된 기기 목록에서 장비를 선택해 연결한 뒤 모니터 탭을 엽니다.</li>
-                    <li><strong>Z 측정에 ‘신호 없음’이 표시될 때</strong> · 전극 접촉과 배선을 확인합니다.</li>
+                    <li>사용 후 전극·케이블에 남은 이물질을 제거하고 건조하여 보관합니다.</li>
+                    <li>본체는 직사광선과 습기를 피해 보관합니다.</li>
+                    <li>케이블을 무리하게 당기거나 꺾이지 않도록 정리합니다.</li>
+                    <li>패치 전극은 일회성 소모품이므로, 접착력이 떨어진 전극은 새 전극으로 교체합니다.</li>
                 </ul>
+                </section>
+            </section>
+            <section class="doc-section" id="troubleshooting">
+                <h2><span class="sec-no">6</span> 문제 해결</h2>
+                <div class="table-wrapper">
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">증상</th>
+                                <th scope="col">원인</th>
+                                <th scope="col">해결 방법</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>장비가 검색되지 않음</td>
+                                <td>장비 전원 꺼짐 또는 모바일 기기의 블루투스 비활성화</td>
+                                <td>장비 전원과 모바일 기기의 블루투스 상태를 확인한 뒤 다시 검색합니다.</td>
+                            </tr>
+                            <tr>
+                                <td>등록 후 파형이 보이지 않음</td>
+                                <td>장비 미연결 또는 모니터 탭 미선택</td>
+                                <td>등록된 기기 목록에서 장비를 선택해 연결한 뒤 모니터 탭을 엽니다.</td>
+                            </tr>
+                            <tr>
+                                <td>Z 측정에 ‘신호 없음’ 표시</td>
+                                <td>전극 접촉 또는 배선 문제</td>
+                                <td>전극 접촉과 배선을 확인합니다.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
             <section class="doc-section" id="contact">
-                <h2><span class="sec-no">6</span> 고객지원</h2>
+                <h2><span class="sec-no">7</span> 고객지원 및 문의</h2>
                 <ul>
                     <li><strong>기술 지원:</strong> <a href="mailto:office@neurowiztek.com">office@neurowiztek.com</a></li>
                     <li><strong>전화:</strong> <a href="tel:+82232920502">(+82) 02-3292-0502</a></li>
@@ -136,5 +392,7 @@
     </footer>
     <button class="to-top" type="button" aria-label="맨 위로 이동">↑</button>
     <script src="../../shared/js/docs-common.js" defer></script>
+    <script src="manual-toc.js" defer></script>
+    <script src="manual-demos.js" defer></script>
 </body>
 </html>

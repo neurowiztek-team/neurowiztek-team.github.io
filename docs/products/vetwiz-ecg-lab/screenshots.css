@@ -1,0 +1,15 @@
+.lab-app-shot {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 540 / 1014;
+}
+
+.lab-app-shot > img {
+    position: absolute;
+    inset: auto 0;
+    /* The Android status bar occupies the first 32 of the 1110 source rows. */
+    top: calc(-32 / 1014 * 100%);
+    display: block;
+    width: 100%;
+    height: auto;
+}
