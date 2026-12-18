@@ -1,0 +1,124 @@
+.doc-hero h1 span {
+    white-space: nowrap;
+}
+
+.card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.table-wrapper table {
+    min-width: 0;
+}
+
+.spec-table th[scope="row"] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* 상태 표시줄과 탐색 막대가 있는 두 캡처에서 앱 영역만 표시합니다. */
+.shot-grid .app-shot.system-bars {
+    aspect-ratio: 720 / 1327;
+    object-fit: cover;
+    object-position: center 33.333%;
+}
+
+.contact-check {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: center;
+}
+
+.contact-check .doc-figure,
+.contact-check .app-shot {
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 650px) {
+    .doc-hero h1 span {
+        display: block;
+        margin-top: 4px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-check {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+    }
+
+    .contact-check .app-shot {
+        max-width: 220px;
+    }
+
+    .table-wrapper :is(th, td) {
+        padding: 10px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .doc-brand__sub {
+        display: none;
+    }
+
+    .doc-hero h1 {
+        font-size: 1.35rem;
+    }
+}
+
+@media print {
+    .doc-section {
+        margin-bottom: var(--space-md);
+    }
+
+    .doc-footer__inner {
+        padding: 8px 0;
+        gap: 8px;
+        font-size: 9pt;
+    }
+
+    #connection, #recording, #troubleshooting {
+        break-before: page;
+    }
+
+    #impedance :is(th, td) {
+        padding: 5px 10px;
+    }
+
+    .doc-section > h2 {
+        padding-bottom: 4px;
+        margin-bottom: 8px;
+    }
+
+    ol.steps > li {
+        padding-bottom: 8px;
+    }
+
+    .shot-grid {
+        grid-template-columns: repeat(2, 210px);
+    }
+
+    .shot-grid .app-shot {
+        max-width: 150px;
+    }
+
+    .shot-grid figcaption {
+        font-size: 9pt;
+    }
+
+    .contact-check {
+        grid-template-columns: 145px 1fr;
+        gap: var(--space-md);
+    }
+
+    .contact-check .app-shot {
+        width: 100%;
+    }
+
+    .shot-grid, .contact-check, .table-wrapper, .doc-footer {
+        break-inside: avoid;
+    }
+}

@@ -18,6 +18,9 @@ docs/
 │  ├─ signalwiz/
 │  │  ├─ quick-guide.html        ① 간편 안내
 │  │  └─ manual.html             ② 상세 사용설명서
+│  ├─ signalwiz-eeg-headset/     SignalWiz-HeadSet
+│  │  ├─ quick-guide.html        ① 간편 안내
+│  │  └─ manual.html             ② 상세 사용설명서
 │  ├─ vetwiz-ecg/
 │  │  ├─ quick-guide.html        ① 간편 안내
 │  │  ├─ manual.html             ② 상세 사용설명서(앱 사용법 12~20장 통합)
