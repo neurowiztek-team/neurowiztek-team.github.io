@@ -4,25 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>뉴로위즈텍 제품 소개</title>
-    <meta name="description" content="뉴로위즈텍 제품(MeasureWiz·SignalWiz·VetWiz-ECG·VetWiz EEG) 사용 설명서 모음입니다.">
+    <meta name="description" content="뉴로위즈텍 제품(MeasureWiz·SignalWiz·SignalWizEEG-HeadSet·VetWiz-ECG·VetWiz EEG) 사용 설명서 모음입니다.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="NEUROWIZTEK 제품 문서">
     <meta property="og:title" content="뉴로위즈텍 제품 소개">
-    <meta property="og:description" content="뉴로위즈텍 제품(MeasureWiz·SignalWiz·VetWiz-ECG·VetWiz EEG) 사용 설명서 모음입니다.">
+    <meta property="og:description" content="뉴로위즈텍 제품(MeasureWiz·SignalWiz·SignalWizEEG-HeadSet·VetWiz-ECG·VetWiz EEG) 사용 설명서 모음입니다.">
     <meta property="og:url" content="https://neurowiztek-team.github.io/index.html">
     <meta property="og:image" content="https://neurowiztek-team.github.io/assets/images/share/og-home.png">
     <meta name="twitter:card" content="summary_large_image">
     <style>
         body { font-family: Arial, "Malgun Gothic", sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background-color: #f4f4f9; padding: 24px; box-sizing: border-box; }
-        .container { text-align: center; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 1044px; width: 100%; box-sizing: border-box; }
+        .container { text-align: center; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 1240px; width: 100%; box-sizing: border-box; }
         h1 { color: #333; }
-        .app-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
+        .app-grid:not([hidden]) { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
         .app-card { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 170px; }
-        @media (694px <= width < 1090px) {
+        @media (694px <= width < 1288px) {
             .app-grid { max-width: 566px; margin-inline: auto; }
         }
         .app-card > :is(img, .app-icon) { width: 96px; height: 96px; object-fit: cover; border-radius: 22px; background: #fff; border: 1px solid #e3e6ee; box-shadow: 0 8px 18px rgba(0,0,0,0.15); }
+        .headset-icon { position: relative; }
+        .headset-icon img { width: 100%; border-radius: inherit; }
+        .headset-icon::after { content: "EEG"; position: absolute; right: 0; bottom: 0; padding: 3px 7px; border: 2px solid white; border-radius: 12px; background: #6a4bd8; color: white; font-size: 12px; font-weight: 700; }
         .app-name { font-weight: 700; color: #333; font-size: 1rem; }
+        .headset-icon + .app-name { letter-spacing: -0.4px; }
         .app-links { margin-top: auto; display: flex; flex-direction: column; gap: 8px; width: 100%; }
         .app-links a { display: block; text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 9px 10px; border-radius: 8px; transition: background 0.15s; }
         .app-links .primary { background: #0b6cf0; color: #fff; }
@@ -38,6 +42,15 @@
         .results a:hover { border-color: #0b6cf0; background: #f5f8ff; }
         .results .tag { font-size: 0.78rem; font-weight: 600; color: #6a7688; white-space: nowrap; }
         .results .empty { color: #888; padding: 10px; }
+        @media (width < 694px) {
+            body { padding: 12px; }
+            .container { padding: 24px 16px; }
+            .container > p { word-break: keep-all; text-wrap: balance; line-height: 1.55; }
+            h1 { font-size: 1.45rem; }
+            .app-grid:not([hidden]) { max-width: 356px; margin-inline: auto; gap: 24px 16px; }
+            .app-card { width: calc(50% - 8px); min-width: 124px; }
+            .results a { flex-direction: column; align-items: flex-start; gap: 4px; }
+        }
     </style>
 </head>
 <body>
@@ -45,7 +58,7 @@
         <h1>뉴로위즈텍 제품 소개</h1>
         <p>뉴로위즈텍 제품 사용 설명서입니다. 각 제품의 <strong>간편 안내</strong>(핵심 순서)와 <strong>상세 설명서</strong>(전체 기능)를 제공합니다.</p>
         <div class="search">
-            <input id="q" type="search" placeholder="문서 검색 (예: 임피던스, 보고서, 스트레스, 전극)" aria-label="문서 검색" autocomplete="off">
+            <input id="q" type="search" placeholder="문서 검색 (예: 헤드셋, 전극)" aria-label="문서 검색" autocomplete="off">
         </div>
         <ul id="results" class="results" hidden></ul>
         <div class="app-grid" id="grid">
@@ -63,6 +76,16 @@
                 <div class="app-links">
                     <a class="primary" href="./docs/products/signalwiz/quick-guide.html">간편 안내</a>
                     <a class="secondary" href="./docs/products/signalwiz/manual.html">상세 설명서</a>
+                </div>
+            </div>
+            <div class="app-card">
+                <span class="app-icon headset-icon" aria-hidden="true">
+                    <img src="./images/logo/SignalWiz App icon 512x512.png" alt="">
+                </span>
+                <span class="app-name">SignalWizEEG-HeadSet</span>
+                <div class="app-links">
+                    <a class="primary" href="./docs/products/signalwiz-eeg-headset/quick-guide.html">간편 안내</a>
+                    <a class="secondary" href="./docs/products/signalwiz-eeg-headset/manual.html">상세 설명서</a>
                 </div>
             </div>
             <div class="app-card" id="vetwiz-ecg-card">
@@ -94,7 +117,7 @@
         </div>
     </div>
     <script>
-        const compactProductGrid = matchMedia('(694px <= width < 1090px)');
+        const compactProductGrid = matchMedia('(width < 1288px)');
         const productGrid = document.getElementById('grid');
         const ecgCard = document.getElementById('vetwiz-ecg-card');
         const eegCard = document.getElementById('vetwiz-eeg-card');
@@ -113,6 +136,8 @@
                 { t: "MeasureWiz 스트레스 패러다임", p: "MeasureWiz", u: "./docs/products/measurewiz/stress-guide.html", k: "measurewiz stress 스트레스 패러다임 휴식 차트" },
                 { t: "SignalWiz 간편 안내", p: "SignalWiz", u: "./docs/products/signalwiz/quick-guide.html", k: "signalwiz 간편 quick 시작 측정" },
                 { t: "SignalWiz 상세 사용설명서", p: "SignalWiz", u: "./docs/products/signalwiz/manual.html", k: "signalwiz manual eeg 임피던스 채널 모니터 녹화 csv" },
+                { t: "SignalWizEEG-HeadSet 간편 안내", p: "SignalWizEEG-HeadSet", u: "./docs/products/signalwiz-eeg-headset/quick-guide.html", k: "signalwiz eeg headset 시그널위즈 헤드셋 뇌파캡 간편 quick 시작 측정 연결" },
+                { t: "SignalWizEEG-HeadSet 상세 사용설명서", p: "SignalWizEEG-HeadSet", u: "./docs/products/signalwiz-eeg-headset/manual.html", k: "signalwiz eeg headset 시그널위즈 헤드셋 뇌파캡 manual 연구용 8채널 임피던스 블루투스 모니터 녹화 csv 사양" },
                 { t: "VetWiz-ECG 간편 안내", p: "VetWiz ECG: 반려동물용", u: "./docs/products/vetwiz-ecg/quick-guide.html", k: "vetwiz ecg 심전도 간편 quick 프로필 측정" },
                 { t: "VetWiz-ECG 상세 사용설명서", p: "VetWiz ECG: 반려동물용", u: "./docs/products/vetwiz-ecg/manual.html", k: "vetwiz ecg 심전도 manual 구성품 전극 충전 사양" },
                 { t: "VetWiz-ECG 앱 사용법", p: "VetWiz ECG: 반려동물용", u: "./docs/products/vetwiz-ecg/manual.html#app-install", k: "vetwiz ecg 앱 사용법 프로필 측정 보고서 pdf 검색 설정 구독" },
