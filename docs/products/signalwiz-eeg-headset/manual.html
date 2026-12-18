@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalWizEEG-HeadSet 상세 사용설명서 | NEUROWIZTEK</title>
+    <meta name="description" content="SignalWizEEG-HeadSet 연구용 8채널 뇌파 측정기의 구성, 사양, 블루투스 연결, 전극 임피던스 확인, 뇌파 모니터링과 CSV 저장 방법입니다.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="NEUROWIZTEK 제품 문서">
+    <meta property="og:title" content="SignalWizEEG-HeadSet 상세 사용설명서 | NEUROWIZTEK">
+    <meta property="og:description" content="SignalWizEEG-HeadSet 연구용 8채널 뇌파 측정기의 구성, 사양, 블루투스 연결, 전극 임피던스 확인, 뇌파 모니터링과 CSV 저장 방법입니다.">
+    <meta property="og:url" content="https://neurowiztek-team.github.io/docs/products/signalwiz-eeg-headset/manual.html">
+    <meta property="og:image" content="https://neurowiztek-team.github.io/images/logo/SignalWiz%20App%20icon%20512x512.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://neurowiztek-team.github.io/docs/products/signalwiz-eeg-headset/manual.html">
+    <link rel="stylesheet" href="../../shared/css/docs-base.css">
+    <link rel="stylesheet" href="../../shared/css/docs-components.css">
+    <link rel="stylesheet" href="../../shared/css/docs-print.css">
+    <link rel="stylesheet" href="headset.css">
+</head>
+
+<body class="docs-page product-signalwiz document-manual">
+    <a class="skip-link" href="#main">본문 바로가기</a>
+
+    <header class="doc-header">
+        <div class="doc-header__inner">
+            <a class="doc-brand" href="../../../index.html">
+                <img src="../../../images/logo/SignalWiz App icon 512x512.png" alt="">
+                <span>SignalWizEEG-HeadSet <span class="doc-brand__sub">문서</span></span>
+            </a>
+            <button class="doc-menu-toggle" type="button" aria-label="메뉴 열기" aria-controls="doc-nav"
+                aria-expanded="false">☰</button>
+            <nav class="doc-nav" id="doc-nav" aria-label="문서 내비게이션">
+                <a href="quick-guide.html">간편 안내</a>
+                <a href="manual.html" aria-current="page">상세 사용설명서</a>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="doc-breadcrumb" aria-label="현재 위치">
+        <a href="../../../index.html">🏠 제품 문서 홈</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="manual.html">SignalWizEEG-HeadSet</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">상세 사용설명서</span>
+    </nav>
+
+    <div class="doc-layout">
+        <aside class="doc-toc" aria-label="목차">
+            <details class="doc-toc__details" open>
+                <summary class="doc-toc__summary">목차</summary>
+                <nav aria-label="문서 목차">
+                    <ol>
+                        <li><a href="#overview">1. 제품 개요</a></li>
+                        <li><a href="#components">2. 제품 구성</a></li>
+                        <li><a href="#specs">3. 제품 사양</a></li>
+                        <li><a href="#prep">4. 사용 전 준비</a></li>
+                        <li><a href="#connection">5. 기기 연결 및 채널 설정</a></li>
+                        <li><a href="#impedance">6. 전극 임피던스 확인</a></li>
+                        <li><a href="#recording">7. 실시간 모니터링 및 CSV 저장</a></li>
+                        <li><a href="#troubleshooting">8. 문제 해결</a></li>
+                        <li><a href="#contact">9. 고객지원 및 문의</a></li>
+                    </ol>
+                </nav>
+            </details>
+        </aside>
+
+        <main class="doc-main" id="main">
+            <section class="doc-hero">
+                <h1>SignalWizEEG-HeadSet <span>상세 사용설명서</span></h1>
+                <p>측정기와 뇌파캡을 준비하고, SignalWiz 모바일 앱에서 전극 접촉 상태와 뇌파를 확인한 뒤 측정 데이터를 저장하는 방법을 안내합니다.</p>
+                <div class="doc-hero__meta">
+                    <span>연구용 뇌파계</span>
+                    <span>8채널 EEG</span>
+                    <span>채널당 250 SPS</span>
+                </div>
+            </section>
+
+            <section class="doc-section" id="overview">
+                <h2><span class="sec-no">1</span> 제품 개요</h2>
+                <p class="lead">SignalWizEEG-HeadSet은 뇌파캡에 측정기를 장착해 8개 채널의 뇌파(EEG)를 동시에 측정하는 연구용 장비입니다.
+                    측정한 신호는 블루투스로 Android 기기에 전송됩니다.</p>
+                <h3>주요 기능 요약</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-ico" aria-hidden="true">🔗</span>
+                        <h3>무선 연결</h3>
+                        <p>블루투스로 측정기와 SignalWiz 모바일 앱을 연결합니다.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-ico" aria-hidden="true">⚡</span>
+                        <h3>전극 접촉 확인</h3>
+                        <p>채널별 임피던스를 측정해 전극 접촉 상태를 확인합니다.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-ico" aria-hidden="true">📈</span>
+                        <h3>뇌파 확인과 저장</h3>
+                        <p>실시간 파형을 확인하고 측정 데이터를 CSV 파일로 저장합니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section" id="components">
+                <h2><span class="sec-no">2</span> 제품 구성</h2>
+                <div class="table-wrapper">
+                    <table class="spec-table">
+                        <caption class="sr-only">측정에 필요한 구성품과 용도</caption>
+                        <thead>
+                            <tr><th scope="col">구성품</th><th scope="col">용도</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">측정기 본체</th><td>뇌파 신호를 측정하고 앱으로 전송합니다.</td></tr>
+                            <tr><th scope="row">뇌파캡</th><td>측정기를 장착하고 전극의 위치를 고정합니다.</td></tr>
+                            <tr><th scope="row">뇌파겔</th><td>전극과 두피 사이의 접촉을 돕습니다.</td></tr>
+                            <tr><th scope="row">Android 앱</th><td>기기를 연결하고 뇌파를 확인·저장합니다.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="doc-section" id="specs">
+                <h2><span class="sec-no">3</span> 제품 사양</h2>
+                <div class="table-wrapper">
+                    <table class="spec-table">
+                        <caption class="sr-only">SignalWizEEG-HeadSet 하드웨어 사양</caption>
+                        <tbody>
+                            <tr><th scope="row">측정 신호</th><td>뇌전도(EEG) 8채널 동시 측정</td></tr>
+                            <tr><th scope="row">전극 구성</th><td>측정 8개(CH1~CH8), 공통 기준 1개(REF), 바이어스 1개(BIAS)</td></tr>
+                            <tr><th scope="row">샘플링 속도</th><td>채널당 250 SPS</td></tr>
+                            <tr><th scope="row">분해능</th><td>24비트</td></tr>
+                            <tr><th scope="row">전극 임피던스</th><td>채널별 측정 지원</td></tr>
+                            <tr><th scope="row">무선 통신</th><td>Bluetooth 4.2 (Classic SPP)</td></tr>
+                            <tr><th scope="row">전원 방식</th><td>버튼식</td></tr>
+                            <tr><th scope="row">배터리</th><td>3.7 V, 580 mAh</td></tr>
+                            <tr><th scope="row">충전 단자</th><td>USB Type-C (5 V 입력)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="doc-section" id="prep">
+                <h2><span class="sec-no">4</span> 사용 전 준비</h2>
+                <ol class="steps">
+                    <li>
+                        <span class="step-title">기기와 앱 준비</span>
+                        측정기를 충전하고 뇌파캡과 뇌파겔을 준비합니다. Android 기기에 SignalWiz 모바일 앱을 설치합니다.
+                    </li>
+                    <li>
+                        <span class="step-title">뇌파캡 착용</span>
+                        측정기를 뇌파캡에 장착합니다. 캡을 착용한 뒤 측정할 위치에 전극이 닿는지 확인합니다.
+                    </li>
+                    <li>
+                        <span class="step-title">전원 켜기</span>
+                        본체의 전원 버튼을 누르고 Android 기기의 블루투스를 켭니다.
+                    </li>
+                </ol>
+            </section>
+
+            <section class="doc-section" id="connection">
+                <h2><span class="sec-no">5</span> 기기 연결 및 채널 설정</h2>
+                <p>아래 화면은 <strong>SignalWiz 모바일 앱</strong>의 예시입니다. 연결할 때는 사용 중인 측정기의 이름을 확인하세요.</p>
+                <ol class="steps">
+                    <li>
+                        <span class="step-title">측정기 찾기</span>
+                        앱의 <strong>[블루투스]</strong> 탭에서 <strong>[기기 검색 시작]</strong>을 누릅니다.
+                        이미 등록한 기기는 등록 목록에서 선택합니다.
+                    </li>
+                    <li>
+                        <span class="step-title">연결 확인</span>
+                        목록에서 측정기를 선택합니다. 화면 상단에 <strong>연결됨</strong>과 기기 이름이 표시되는지 확인합니다.
+                    </li>
+                    <li>
+                        <span class="step-title">측정 채널 선택</span>
+                        <strong>[채널 설정]</strong> 탭에서 CH1~CH8 중 측정할 채널을 선택합니다.
+                        하단의 <strong>선택된 채널</strong> 목록을 확인하고 <strong>[설정 완료]</strong>를 누릅니다.
+                    </li>
+                </ol>
+                <div class="shot-grid">
+                    <figure>
+                        <img class="app-shot" src="../../../assets/images/signalwiz-mobile/manual/01_bluetooth.png"
+                            alt="블루투스 화면 상단에 연결됨과 기기 이름이 표시된 예시" width="720" height="1327">
+                        <figcaption>블루투스 연결 완료</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="app-shot system-bars" src="../../../assets/images/signalwiz-mobile/manual/02_channel.png"
+                            alt="측정 채널 설정 화면에서 CH1부터 CH6까지 사용으로 선택한 예시" width="720" height="1480">
+                        <figcaption>측정 채널 선택과 설정 완료</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="doc-section" id="impedance">
+                <h2><span class="sec-no">6</span> 전극 임피던스 확인</h2>
+                <div class="contact-check">
+                    <figure class="doc-figure">
+                        <img class="app-shot" src="../../../assets/images/signalwiz-mobile/manual/03_impedance.png"
+                            alt="CH1은 GOOD, CH3은 WARN, CH6은 OPEN으로 표시된 임피던스 측정 예시" width="720" height="1327">
+                        <figcaption>채널별 임피던스 측정 예시</figcaption>
+                    </figure>
+                    <div>
+                        <p><strong>[임피던스]</strong> 탭을 열면 선택한 채널의 전극 접촉 상태를 차례로 확인할 수 있습니다.</p>
+                        <div class="table-wrapper">
+                            <table class="spec-table">
+                                <caption class="sr-only">앱의 임피던스 상태 표시와 의미</caption>
+                                <thead>
+                                    <tr><th scope="col">표시</th><th scope="col">의미</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th scope="row">GOOD</th><td>접촉 상태가 양호합니다.</td></tr>
+                                    <tr><th scope="row">WARN</th><td>접촉 상태가 보통입니다.</td></tr>
+                                    <tr><th scope="row">BAD</th><td>접촉 상태가 좋지 않습니다.</td></tr>
+                                    <tr><th scope="row">OPEN</th><td>전극이 닿지 않거나 연결이 끊긴 상태입니다.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>접촉이 좋지 않은 채널은 해당 전극의 위치와 연결을 확인한 뒤 다시 측정합니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section" id="recording">
+                <h2><span class="sec-no">7</span> 실시간 모니터링 및 CSV 저장</h2>
+                <ol class="steps">
+                    <li>
+                        <span class="step-title">실시간 파형 확인</span>
+                        <strong>[모니터]</strong> 탭을 열고 선택한 채널마다 파형이 표시되는지 확인합니다.
+                    </li>
+                    <li>
+                        <span class="step-title">녹화 시작</span>
+                        오른쪽 위의 <strong>[저장 시작]</strong>을 누릅니다. 녹화 중에는 <strong>REC</strong>와 경과 시간이 표시됩니다.
+                    </li>
+                    <li>
+                        <span class="step-title">녹화 종료</span>
+                        <strong>[저장 중지]</strong>를 누르면 녹화가 끝나고 측정 데이터가 CSV 파일로 저장됩니다.
+                    </li>
+                </ol>
+                <div class="shot-grid">
+                    <figure>
+                        <img class="app-shot" src="../../../assets/images/signalwiz-mobile/manual/04_monitor.png"
+                            alt="모니터의 채널별 뇌파 파형과 오른쪽 위 저장 시작 버튼" width="720" height="1327">
+                        <figcaption>실시간 파형과 저장 시작 버튼</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="app-shot system-bars" src="../../../assets/images/signalwiz-mobile/manual/05_recording.png"
+                            alt="녹화 중 REC 경과 시간과 오른쪽 위 저장 중지 버튼" width="720" height="1480">
+                        <figcaption>녹화 시간과 저장 중지 버튼</figcaption>
+                    </figure>
+                </div>
+                <div class="notice notice--info">
+                    <span class="notice__icon" aria-hidden="true">📁</span>
+                    <div class="notice__body">
+                        <p class="notice__title">CSV 파일 확인</p>
+                        <p>파일 앱에서 <strong>내장 저장 공간 → Download → SignalWiz mobile</strong> 폴더를 엽니다.
+                            CSV 파일의 첫 번째 열은 시간 값(Timestamp), 두 번째 열은 첫 번째 채널의 측정값(Ch1)입니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section" id="troubleshooting">
+                <h2><span class="sec-no">8</span> 문제 해결</h2>
+                <div class="table-wrapper">
+                    <table class="spec-table">
+                        <caption class="sr-only">증상별 확인 방법</caption>
+                        <thead>
+                            <tr><th scope="col">증상</th><th scope="col">확인 방법</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">측정기가 검색되지 않음</th>
+                                <td>본체 전원과 Android 기기의 블루투스를 확인합니다. 등록 목록에 없다면 기기 가까이에서 다시 검색합니다.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">임피던스 측정을 시작할 수 없음</th>
+                                <td>기기 연결 상태를 확인하고 <strong>[채널 설정]</strong>에서 사용할 채널을 선택한 뒤 설정을 완료합니다.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">일부 채널의 파형이 보이지 않음</th>
+                                <td>해당 채널이 선택됐는지 확인하고 <a href="#impedance">전극 접촉 상태</a>를 점검합니다.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">CSV 파일을 찾을 수 없음</th>
+                                <td>녹화를 종료했는지 확인하고 <a href="#recording">저장 폴더</a>에서 최근 파일을 확인합니다.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="doc-section" id="contact">
+                <h2><span class="sec-no">9</span> 고객지원 및 문의</h2>
+                <ul>
+                    <li><strong>기술 지원</strong> <a href="mailto:office@neurowiztek.com">office@neurowiztek.com</a></li>
+                    <li><strong>전화</strong> <a href="tel:+82232920502">(+82) 02-3292-0502</a></li>
+                </ul>
+            </section>
+
+            <nav class="doc-pager" aria-label="문서 이동">
+                <a class="pager-next" href="quick-guide.html">
+                    <span class="pager-label">다음 문서</span>
+                    <span class="pager-title">SignalWizEEG-HeadSet 간편 안내 →</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="doc-footer">
+        <div class="doc-footer__inner">
+            <div><strong>NEUROWIZTEK</strong> · SignalWizEEG-HeadSet 상세 사용설명서</div>
+            <div>기술 지원: office@neurowiztek.com<br>최종 수정일: 2026-12-18<br>© 2026 NEUROWIZTEK. All rights reserved.</div>
+            <div class="doc-footer__legal">
+                <a href="../../personalpolicy.html">개인정보 처리방침</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="맨 위로 이동">↑</button>
+    <script src="../../shared/js/docs-common.js" defer></script>
+</body>
+
+</html>
