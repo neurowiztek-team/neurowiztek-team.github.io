@@ -81,7 +81,7 @@
                     <div class="notice__body">
                         <p class="notice__title">시작 전 준비</p>
                         <p>① SignalWiz 기기 본체를 USB Type-C로 충전합니다.<br>
-                            ② 구글 Play 스토어에서 <strong>‘Signalwiz mobile’</strong> 앱을 검색·설치하고 블루투스·알림 권한을 허용합니다.<br>
+                            ② 구글 Play 스토어에서 <strong>‘SignalWiz mobile’</strong> 앱을 검색·설치하고 블루투스·알림 권한을 허용합니다.<br>
                             ③ 골드컵 전극·전도성 페이스트·하이파픽스 테이프를 준비합니다.</p>
                     </div>
                 </div>
@@ -139,10 +139,11 @@
                     <li>
                         <span class="step-title">실시간 모니터링</span>
                         <strong>[모니터]</strong> 탭에서 선택한 채널의 EEG 파형을 실시간으로 확인합니다. 특정 채널만 평평하거나
-                        크게 튀면 전극·케이블 상태를 점검합니다.
+                        크게 튀면 전극·케이블 상태를 점검합니다. 화면 위쪽의 <strong>표시 필터</strong>를 누르면 화면에 표시되는 파형의
+                        필터(고역 통과·저역 통과·전원 노치)를 조절할 수 있습니다.
                         <figure class="doc-figure">
                             <img class="app-shot" src="../../../assets/images/signalwiz-mobile/manual/04_monitor.png"
-                                alt="실시간 EEG 모니터링 화면 — 채널별 파형">
+                                alt="실시간 EEG 모니터링 화면 — 표시 필터 요약, LSL 송출 카드, 채널별 파형">
                             <figcaption>[모니터] — 실시간 파형</figcaption>
                         </figure>
                     </li>
@@ -150,7 +151,8 @@
                     <li>
                         <span class="step-title">저장(녹화)</span>
                         [모니터] 화면 우측 상단의 <strong>[저장 시작]</strong>을 누르면 녹화가 시작되고, <strong>[저장 중지]</strong>로
-                        종료합니다. 저장된 CSV는 <code>Download/Signalwiz mobile/</code> 폴더에서 확인합니다.
+                        종료합니다. 저장된 CSV(필터 전 원신호)는 <code>Download/SignalWiz mobile/</code> 폴더에서 확인하며, 앱의
+                        <strong>[데이터 열람]</strong> 탭에서 바로 열어 볼 수도 있습니다.
                         <figure class="doc-figure">
                             <img class="app-shot" src="../../../assets/images/signalwiz-mobile/manual/05_recording.png"
                                 alt="녹화 진행 화면 — REC 타이머와 저장 중지 버튼">
@@ -163,8 +165,8 @@
                     <span class="notice__icon" aria-hidden="true">📎</span>
                     <div class="notice__body">
                         <p class="notice__title">참고</p>
-                        <p>측정 중에는 움직임을 최소화하고 케이블을 고정하세요. 더 자세한 사양·문제 해결·CSV 구조는
-                            <a href="manual.html">상세 제품 사용설명서</a>를 참고하시기 바랍니다.</p>
+                        <p>측정 중에는 움직임을 최소화하고 케이블을 고정하세요. 더 자세한 사양·문제 해결·CSV 구조와 표시 필터 조절, 데이터 열람,
+                            PC로의 LSL 송출 방법은 <a href="manual.html">상세 제품 사용설명서</a>를 참고하시기 바랍니다.</p>
                     </div>
                 </div>
             </section>
@@ -184,7 +186,7 @@
     <footer class="doc-footer">
         <div class="doc-footer__inner">
             <div><strong>NEUROWIZTEK</strong> · SignalWiz 간편 안내</div>
-            <div>기술 지원: office@neurowiztek.com<br>최종 수정일: 2026-07-15<br>© 2026 NEUROWIZTEK. All rights reserved.</div>
+            <div>기술 지원: office@neurowiztek.com<br>최종 수정일: 2026-12-21<br>© 2026 NEUROWIZTEK. All rights reserved.</div>
             <div class="doc-footer__legal">
                 <a href="../../personalpolicy.html">개인정보 처리방침</a>
             </div>
