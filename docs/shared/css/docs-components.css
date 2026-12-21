@@ -571,7 +571,7 @@ figure.doc-figure figcaption {
 
 /* 제품/그래픽 이미지(가로형) */
 .figure-wide .doc-image {
-    max-width: 640px;
+    max-width: min(100%, 640px);
 }
 
 /* ── 버튼 & CTA ─────────────────────────────────────────── */
