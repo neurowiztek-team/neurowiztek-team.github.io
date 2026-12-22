@@ -303,15 +303,6 @@ figure.product-overview-image {
     }
 }
 
-.device-next {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    align-items: center;
-    justify-content: flex-end;
-    margin-top: var(--space-lg);
-}
-
 .channel-key {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -375,8 +366,6 @@ figure.product-overview-image {
         max-width: 100px;
     }
 
-    .device-next { justify-content: center; }
-
     :is(#s1, #s2, #headset, #s3) .table-wrapper table {
         min-width: 0;
     }
@@ -400,7 +389,7 @@ figure.product-overview-image {
         break-inside: avoid;
     }
 
-    .device-next, .device-action {
+    .device-action {
         display: none;
     }
 
