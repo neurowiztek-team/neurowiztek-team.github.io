@@ -1,0 +1,482 @@
+.manual-toc-group > summary {
+    padding: 6px 10px;
+    padding-inline-start: calc(10px + 1.1em);
+    text-indent: -1.1em;
+    border-inline-start: 2px solid transparent;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    line-height: 1.4;
+    cursor: pointer;
+    text-wrap: balance;
+}
+
+.manual-toc-group > summary:hover {
+    background: var(--color-surface-alt);
+    color: var(--color-primary);
+}
+
+.manual-toc-group > summary.is-active,
+.manual-toc-group:has(.is-active) > summary {
+    border-inline-start-color: var(--color-primary);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    font-weight: 700;
+}
+
+.manual-toc-group ul {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: 12px;
+}
+
+[data-chapter="#s1"] + ul a {
+    padding-inline-start: calc(10px + 1.2em);
+    text-indent: -1.2em;
+    text-wrap: balance;
+}
+
+.manual-toc-group .manual-toc-group > summary {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+#power-on,
+#headset-cap-fit {
+    scroll-margin-top: calc(var(--header-height) + var(--space-md));
+}
+
+.doc-section > h4,
+.option-set > h5 {
+    margin: var(--space-lg) 0 var(--space-sm);
+    color: var(--color-primary-dark);
+}
+
+#s1 > .lead {
+    break-after: avoid;
+}
+
+#intro-signalwiz,
+#intro-headset {
+    margin-bottom: var(--space-lg);
+    break-inside: avoid;
+}
+
+.shared-app-intro {
+    margin-block: var(--space-xl);
+    break-inside: avoid;
+}
+
+.device-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-lg) 0 var(--space-xl);
+    scroll-margin-top: calc(var(--header-height) + var(--space-md));
+}
+
+.device-choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+}
+
+.device-choice:hover,
+.device-choice:focus-visible {
+    border-color: var(--color-primary);
+}
+
+.device-choice img {
+    width: 30%;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+
+.device-choice strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: var(--font-size-h3);
+    color: var(--color-text);
+}
+
+.device-action {
+    display: block;
+    margin-top: var(--space-sm);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+figure.product-overview-image {
+    position: relative;
+    margin: var(--space-lg) auto;
+}
+
+.product-overview-image > .doc-image {
+    margin: 0 auto;
+    box-shadow: var(--shadow-card);
+}
+
+.product-overview-image :is(.app-zoom, [popover]) {
+    display: none;
+}
+
+@media screen {
+    @supports selector(:popover-open) {
+        /* 표지 원본에서 각 휴대폰이 차지하는 영역에만 확대 버튼을 둡니다. */
+        .product-overview-image .app-zoom {
+            display: block;
+            position: absolute;
+            inset: 60.94% auto auto 38%;
+            width: 11.4%;
+            height: 37%;
+            padding: 0;
+            border: 0;
+            border-radius: 13% / 6%;
+            background: transparent;
+            cursor: zoom-in;
+        }
+
+        .app-zoom + .app-zoom {
+            left: 50.6%;
+        }
+
+        .product-overview-image .app-zoom:is(:hover, :focus-visible) {
+            outline: 2px solid #4bc4ff;
+            outline-offset: 1px;
+        }
+
+        .product-overview-image img:popover-open {
+            display: block;
+            padding: 0;
+            border: 0;
+            border-radius: var(--radius-md);
+            width: min(92vw, 41dvh, 1080px);
+            height: auto;
+        }
+
+        .product-overview-image img::backdrop {
+            background: rgb(8 16 39 / 78%);
+            cursor: zoom-out;
+        }
+    }
+}
+
+#products > .doc-section > h3 {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    word-break: keep-all;
+    text-wrap: balance;
+}
+
+@media screen {
+    #products > .doc-section > h3 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-block: calc(2 * var(--space-lg));
+        line-height: 1.45;
+        font-size: clamp(1.0625rem, 5vw, 1.25rem);
+    }
+
+    #products > .doc-section > h3::before {
+        content: "";
+        flex: 0 0 4px;
+        align-self: stretch;
+        border-radius: 2px;
+        background: var(--color-primary);
+    }
+
+    #products > .doc-section > h3::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: color-mix(in srgb, var(--color-primary) 32%, transparent);
+    }
+
+    .model-type {
+        display: inline-block;
+        margin-inline-start: 0.35em;
+        font-size: 0.875em;
+        font-weight: 600;
+        color: var(--color-text-muted);
+    }
+
+    #headset {
+        margin-top: calc(var(--space-xl) + var(--space-md));
+    }
+}
+
+#products h4,
+.option-set > h5 {
+    font-size: var(--font-size-h3);
+}
+
+.kit-section .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.kit-section .card :is(h5, h6) {
+    margin: 0 0 var(--space-xs);
+    font-size: 1rem;
+}
+
+#headset-kit .card h5 {
+    margin-bottom: 0;
+}
+
+@supports (grid-template-rows: subgrid) {
+    .kit-section:not(#headset-kit) .card {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+}
+
+.kit-section .notice {
+    margin-top: var(--space-xl);
+}
+
+.kit-section .card p:first-of-type {
+    text-wrap: balance;
+    word-break: keep-all;
+}
+
+.option-set + .option-set {
+    margin-top: var(--space-xl);
+}
+
+@media screen {
+    /* 본문 줄 길이를 기준으로 가로 사진과 표의 양끝을 맞춥니다. */
+    .doc-layout {
+        --content-max-width: 46rem;
+    }
+
+    .doc-figure > .doc-image {
+        width: 100%;
+        height: auto;
+    }
+
+    /* 본체만 보이는 사진은 폭을 줄여 가운데에 둡니다. */
+    .components-photo--single > .doc-image {
+        display: block;
+        width: min(100%, 20rem);
+        margin-inline: auto;
+    }
+
+    figure.lsl-overview {
+        box-sizing: content-box;
+        aspect-ratio: 1411 / 1115;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: #fff;
+    }
+
+    .lsl-overview > .doc-image {
+        width: 80%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+}
+
+#wear-signalwiz li {
+    word-break: keep-all;
+}
+
+#wear-signalwiz li + li {
+    margin-top: var(--space-md);
+}
+
+@media screen and (max-width: 639px) {
+    .kit-section .card-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+    }
+
+    .kit-section .notice {
+        margin-top: var(--space-lg);
+    }
+}
+
+.channel-key {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--color-border);
+    background: var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.channel-key > div {
+    display: flex;
+    align-items: center;
+    padding: 10px var(--space-md);
+    background: var(--color-surface);
+}
+
+.channel-key dt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 5.75rem;
+    font-weight: 700;
+}
+
+.channel-key dd {
+    margin: 0;
+}
+
+.swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid #172b4c40;
+    print-color-adjust: exact;
+}
+
+.swatch--white { background: #fff; border-color: #8e9db2; }
+.swatch--purple { background: #784caf; }
+.swatch--gray { background: #94999e; }
+.swatch--orange { background: #f77b1a; }
+.swatch--striped { background: linear-gradient(#ffdb16 32%, #008651 32% 68%, #ffdb16 68%); }
+.swatch--red { background: #cf2939; }
+.swatch--yellow { background: #f8d816; }
+.swatch--brown { background: #8c5138; }
+.swatch--blue { background: #206cca; }
+.swatch--green { background: #10845b; }
+
+@media screen and (max-width: 740px) {
+    .device-picker,
+    .channel-key {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .device-choice {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .device-choice img {
+        max-width: 100px;
+    }
+
+    :is(#s1, #s2, #headset, #s3) .table-wrapper table {
+        min-width: 0;
+    }
+
+    :is(#s1, #s2, #headset, #s3) .table-wrapper :is(th, td) {
+        padding: 8px;
+        white-space: normal;
+    }
+
+    #comparison .table-wrapper th[scope="row"] {
+        white-space: nowrap;
+    }
+}
+
+@media print {
+    #s-lsl {
+        break-before: page;
+    }
+
+    .device-picker, .channel-key {
+        break-inside: avoid;
+    }
+
+    .device-action {
+        display: none;
+    }
+
+    .device-choice {
+        padding: var(--space-sm);
+        text-decoration: none;
+    }
+
+    .product-overview-image > .doc-image {
+        width: auto;
+        max-height: 320px;
+    }
+
+    .kit-section .components-photo,
+    .kit-section .card-grid {
+        margin-block: var(--space-sm);
+    }
+
+    .kit-section .components-photo > img {
+        max-height: 248px;
+        margin-block: 0;
+    }
+
+    .doc-section.kit-section > h4,
+    .kit-section > p,
+    .kit-section .notice {
+        margin-block: var(--space-sm);
+    }
+
+    .kit-section :is(.card, .notice) {
+        padding: var(--space-sm);
+    }
+}
+
+.manual-toc-group .chapter-link {
+    display: none;
+    text-indent: 0;
+}
+
+#app-specs,
+#s11 {
+    scroll-margin-top: inherit;
+}
+
+@media print {
+    .doc-section {
+        margin-bottom: var(--space-md);
+    }
+
+    .kit-section:not(#signalwiz-options), .option-set,
+    #wear-signalwiz, #wear-headset, #signalwiz-specs, #headset-specs,
+    #s3, #s11 + ul, #s14, #contact {
+        break-inside: avoid;
+    }
+
+    #signalwiz-options > p {
+        break-after: avoid;
+    }
+
+    #contact {
+        margin-bottom: var(--space-sm);
+        break-after: avoid;
+    }
+
+    .doc-footer__inner {
+        padding-block: var(--space-sm);
+        gap: var(--space-sm);
+    }
+}
+
+@media screen and (max-width: 1023px) {
+    .doc-layout {
+        max-width: calc(var(--content-max-width) + 2 * var(--space-md));
+    }
+
+    .manual-toc-group[open] > summary > .chapter-link {
+        display: block;
+        float: right;
+        padding: 0 0 0 var(--space-sm);
+        color: var(--color-primary);
+        text-decoration: underline;
+    }
+}
