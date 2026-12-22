@@ -266,6 +266,13 @@ figure.product-overview-image {
         height: auto;
     }
 
+    /* 본체만 보이는 사진은 폭을 줄여 가운데에 둡니다. */
+    .components-photo--single > .doc-image {
+        display: block;
+        width: min(100%, 20rem);
+        margin-inline: auto;
+    }
+
     figure.lsl-overview {
         box-sizing: content-box;
         aspect-ratio: 1411 / 1115;
