@@ -1,0 +1,116 @@
+.device-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    break-inside: avoid;
+}
+
+.device-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    line-height: 1.5;
+}
+
+.device-link:hover,
+.device-link:focus-visible {
+    border-color: var(--color-primary);
+}
+
+.device-link img {
+    width: 36%;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+
+.device-link strong {
+    display: block;
+    color: var(--color-text);
+    font-size: var(--font-size-h3);
+    margin-bottom: var(--space-xs);
+}
+
+.device-action {
+    display: block;
+    margin-top: var(--space-md);
+    color: var(--color-primary);
+    font-size: var(--font-size-small);
+    font-weight: 700;
+}
+
+#power-on,
+#impedance {
+    scroll-margin-top: calc(var(--header-height) + var(--space-md));
+}
+
+.power-devices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 3vw, 20px);
+    margin-block: var(--space-md);
+    break-inside: avoid;
+}
+
+.power-devices > figure.doc-figure {
+    margin: 0;
+}
+
+.power-devices .app-shot {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 var(--space-sm);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff;
+}
+
+/* 원본 1374×1145에서 왼쪽 전선 약 164px과 오른쪽 여백 약 65px을 제외합니다. */
+.power-devices figure:last-child img {
+    object-fit: cover;
+    object-position: 71.43% center;
+}
+
+.power-devices figcaption {
+    text-wrap: balance;
+}
+
+.power-devices figcaption span {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.impedance-good,
+.impedance-open {
+    white-space: nowrap;
+}
+
+.impedance-good { color: #087b25; }
+.impedance-open { color: var(--color-danger); }
+
+@media screen and (max-width: 700px) {
+    .device-list { gap: var(--space-sm); }
+
+    .device-link {
+        flex-direction: column;
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+        text-align: center;
+        font-size: var(--font-size-small);
+    }
+
+    .device-link img { width: min(100%, 150px); }
+    .device-link strong {
+        font-size: clamp(0.8rem, 4vw, 1rem);
+        letter-spacing: -0.025em;
+    }
+    .device-action { margin-top: var(--space-sm); }
+}
+
+@media print {
+    .device-action { display: none; }
+    .device-link img { width: 30%; }
+    .power-devices { max-width: 480px; margin-inline: auto; }
+}
