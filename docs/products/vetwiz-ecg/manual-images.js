@@ -168,220 +168,57 @@ document.querySelectorAll('.shot-slider:not(#settings-cards .shot-slider)').forE
 });
 
 
-const chapterContainer = document.querySelector('.document-manual .doc-main');
-if (chapterContainer) {
-    const chapters = Array.from(chapterContainer.querySelectorAll(':scope > .doc-section'));
-    const usage = chapterContainer.querySelector(':scope > #usage');
-    const usageCards = Array.from(usage.querySelectorAll(':scope > .doc-section'));
-    const pager = chapterContainer.querySelector('.doc-pager');
-
-    const createNavigation = () => {
-        const nav = document.createElement('nav');
-        nav.className = 'chapter-navigation';
-        nav.setAttribute('aria-label', '설명서 카드 이동');
-
-        const previous = document.createElement('a');
-        previous.className = 'btn btn--outline';
-        previous.textContent = '← 이전';
-
-        const progress = document.createElement('span');
-        progress.className = 'chapter-navigation__progress';
-        progress.setAttribute('role', 'status');
-
-        const next = document.createElement('a');
-        next.className = 'btn btn--outline';
-        next.textContent = '다음 →';
-
-        nav.append(previous, progress, next);
-        return { nav, previous, progress, next };
-    };
-
-    const navigation = [createNavigation(), createNavigation()];
-    chapters[0].before(navigation[0].nav);
-    pager.before(navigation[1].nav);
-
-    const updateLink = (link, chapter) => {
-        if (chapter) {
-            link.href = '#' + chapter.id;
-            link.setAttribute('aria-label', link.textContent + ' ' + chapter.querySelector(':scope > :is(h2, h3)').textContent.trim());
-        } else {
-            link.removeAttribute('href');
-            link.removeAttribute('aria-label');
-        }
-        link.hidden = !chapter;
-    };
-
-    const updateNavigation = (current, usageIndex) => {
-        const inUsage = chapters[current] === usage;
-        const previousPage = (inUsage && usageCards[usageIndex - 1]) || chapters[current - 1];
-        const nextPage = (inUsage && usageCards[usageIndex + 1]) || chapters[current + 1];
-        // 사용방법 안의 카드를 넘겨도 페이지 번호는 전체 장(1~7) 기준으로 유지
-        navigation.forEach(({ nav, previous, progress, next }) => {
-            nav.setAttribute('aria-label', inUsage ? '사용방법 카드 이동' : '설명서 카드 이동');
-            updateLink(previous, previousPage);
-            updateLink(next, nextPage);
-            progress.textContent = (current + 1) + ' / ' + chapters.length;
-        });
-    };
-
-    const showChapter = () => {
-        const fragment = location.hash.slice(1);
-        const target = document.getElementById(fragment);
-        const index = chapters.findIndex((chapter) => chapter === target || chapter.contains(target));
-        if (fragment && index < 0 && chapterContainer.classList.contains('chapters-paged')) return;
-
-        const current = Math.max(0, index);
-        const currentChapter = chapters[current];
-        const previousChapter = chapterContainer.querySelector('.is-current-chapter');
-        if (previousChapter && previousChapter !== currentChapter) {
-            // 목차에 장 자체 링크가 없어도(예: 사용방법) 그 장 안의 항목이 속한 목차 묶음은 열어 둠
-            const group = tocEntries.find(({ target }) => target && currentChapter.contains(target))?.link.closest('.manual-toc-group');
-            toc.querySelectorAll('.manual-toc-group[open]').forEach((entry) => {
-                if (entry !== group) entry.open = false;
-            });
-            wheelGroup = undefined;
-        }
-        chapters.forEach((chapter, i) => chapter.classList.toggle('is-current-chapter', i === current));
-
-        const usageIndex = Math.max(0, usageCards.findIndex((card) => card === target || card.contains(target)));
-        usageCards.forEach((card, i) => card.classList.toggle('is-current-usage-card', i === usageIndex));
-        updateNavigation(current, usageIndex);
-        chapterContainer.classList.add('chapters-paged');
-
-        if (index >= 0) {
-            target.scrollIntoView({ block: 'start', behavior: 'instant' });
-        }
-        scheduleReadingPosition();
-    };
-
-    const goToChapter = (hash) => {
-        history.pushState(null, '', hash);
-        showChapter();
-    };
-
-    navigation.forEach(({ nav }) => {
-        nav.addEventListener('click', (event) => {
-            const link = event.target.closest('a[href]');
-            if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-
-            event.preventDefault();
-            goToChapter(link.hash);
-        });
-    });
-
-    const toc = document.querySelector('[data-scroll-toc="manual"]');
-    toc.querySelectorAll('summary[data-chapter]').forEach((summary) => {
-        summary.addEventListener('click', () => {
-            if (!summary.parentElement.open) goToChapter(summary.dataset.chapter);
-        });
-    });
-    const tocEntries = Array.from(toc.querySelectorAll('a[href^="#"], summary[data-chapter]'), (link) => ({
+// 본문은 한 페이지로 유지하고 현재 읽는 위치에 맞춰 목차만 갱신한다.
+const manualToc = document.querySelector('[data-scroll-toc="manual"]');
+if (manualToc) {
+    const entries = Array.from(manualToc.querySelectorAll('a[href^="#"], summary[data-chapter]'), (link) => ({
         link,
         target: document.getElementById((link.dataset.chapter || link.hash).slice(1))
     }));
     const header = document.querySelector('.doc-header');
-    let lastReadingWheel = -Infinity;
-    let wheelGroup;
-    let tocFrame = 0;
+    const desktop = matchMedia('(min-width: 1024px)');
     let activeLink;
+    let tocFrame;
+
+    manualToc.querySelectorAll('summary[data-chapter]').forEach((summary) => {
+        summary.addEventListener('click', () => {
+            if (!summary.parentElement.open) location.hash = summary.dataset.chapter;
+        });
+    });
 
     const updateReadingPosition = () => {
         tocFrame = 0;
-        const chapter = chapterContainer.querySelector('.is-current-chapter');
-        const readingLine = Math.min(innerHeight * 0.4, header.getBoundingClientRect().bottom + 110);
-        const visibleEntries = tocEntries.filter(({ target }) => target && chapter.contains(target) && target.getClientRects().length);
-        let current = visibleEntries[0];
-
-        for (const entry of visibleEntries) {
-            if (entry.target.getBoundingClientRect().top <= readingLine) current = entry;
+        const readingLine = header.getBoundingClientRect().bottom + 40;
+        const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        let current;
+        for (const entry of entries) {
+            if (!atEnd && entry.target.getBoundingClientRect().top > readingLine) break;
+            current = entry;
         }
 
-        if (!current) return;
-        if (current.link !== activeLink) {
-            activeLink?.classList.remove('is-active');
-            activeLink?.removeAttribute('aria-current');
-            activeLink = current.link;
-            activeLink.classList.add('is-active');
-            activeLink.setAttribute('aria-current', 'location');
-        }
+        if (activeLink === current?.link) return;
+        const lastGroup = activeLink?.closest('.manual-toc-group');
+        activeLink?.classList.remove('is-active');
+        activeLink?.removeAttribute('aria-current');
+        activeLink = current?.link;
+        activeLink?.classList.add('is-active');
+        activeLink?.setAttribute('aria-current', 'location');
 
-        if (performance.now() - lastReadingWheel < 750) {
-            const currentGroup = activeLink.closest('.manual-toc-group');
-            if (currentGroup !== wheelGroup) {
-                toc.querySelectorAll('.manual-toc-group[open]').forEach((group) => {
-                    if (group !== currentGroup) group.open = false;
-                });
-                if (currentGroup) currentGroup.open = true;
-                wheelGroup = currentGroup;
-            }
+        // 모바일에서는 목차가 본문 위에 있어 스크롤 중 높이가 바뀌지 않도록 한다.
+        const group = activeLink?.closest('.manual-toc-group');
+        if (desktop.matches && group !== lastGroup) {
+            if (lastGroup) lastGroup.open = false;
+            if (group) group.open = true;
         }
     };
 
     const scheduleReadingPosition = () => {
         if (!tocFrame) tocFrame = requestAnimationFrame(updateReadingPosition);
     };
-
     window.addEventListener('scroll', scheduleReadingPosition, { passive: true });
     window.addEventListener('resize', scheduleReadingPosition);
-
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let wheelDirection = 0;
-    let wheelDistance = 0;
-    let lastWheelEvent = -Infinity;
-    let pageMoveTime = -Infinity;
-
-    const pageTarget = (chapter, direction, topInset, boundary) => {
-        const pageHeight = Math.max(120, innerHeight - topInset - 36);
-        const distance = Math.min(pageHeight, Math.abs(boundary - scrollY));
-        const headings = chapter.querySelectorAll('h3[id], .doc-section > h3, .steps .step-title');
-        let move = distance;
-
-        for (const heading of headings) {
-            const delta = direction * (heading.getBoundingClientRect().top - topInset);
-            if (delta >= pageHeight * 0.75 && delta <= move) move = delta;
-        }
-
-        return scrollY + direction * move;
-    };
-
-    chapterContainer.addEventListener('wheel', (event) => {
-        if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !event.cancelable) return;
-
-        const chapter = chapterContainer.querySelector('.is-current-chapter');
-        if (!chapter) return;
-
-        const now = performance.now();
-        const direction = Math.sign(event.deltaY);
-        const usageCard = chapter === usage ? usage.querySelector('.is-current-usage-card') : null;
-        const page = usageCard || chapter;
-        const bounds = page.getBoundingClientRect();
-        const topInset = parseFloat(getComputedStyle(page).scrollMarginTop) || 0;
-        const boundary = direction > 0
-            ? scrollY + bounds.bottom - innerHeight + 8
-            : Math.max(0, scrollY + bounds.top - topInset);
-        if (direction * (boundary - scrollY) <= 2) return;
-
-        event.preventDefault();
-        lastReadingWheel = now;
-        scheduleReadingPosition();
-
-        if (now - pageMoveTime < 420) return;
-        if (direction !== wheelDirection || now - lastWheelEvent > 220) wheelDistance = 0;
-        wheelDirection = direction;
-        lastWheelEvent = now;
-
-        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-        wheelDistance += Math.abs(event.deltaY) * unit;
-        if (wheelDistance < 36) return;
-
-        wheelDistance = 0;
-        pageMoveTime = now;
-
-        window.scrollTo({ top: pageTarget(page, direction, topInset, boundary), behavior: reduceMotion.matches ? 'instant' : 'smooth' });
-    }, { passive: false });
-
-    showChapter();
-    window.addEventListener('hashchange', () => showChapter());
+    window.addEventListener('load', scheduleReadingPosition);
+    scheduleReadingPosition();
 }
 
 const powerDemo = document.querySelector('.power-demo');
