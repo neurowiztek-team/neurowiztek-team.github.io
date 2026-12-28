@@ -254,7 +254,7 @@
                     <div class="card">
                         <span class="card-ico" aria-hidden="true">⏺️</span>
                         <h3>데이터 녹화</h3>
-                        <p>측정 신호를 백그라운드에서 안정적으로 기록합니다.</p>
+                        <p>측정 신호를 백그라운드에서 안정적으로 기록합니다. 녹화 중 원하는 시점을 이벤트 마커로 표시할 수 있습니다.</p>
                     </div>
                     <div class="card">
                         <span class="card-ico" aria-hidden="true">📄</span>
@@ -810,8 +810,8 @@
 
                     <figure class="doc-figure">
                         <img loading="lazy" decoding="async" class="app-shot" src="../../../assets/images/signalwiz-mobile/manual/05_recording.webp"
-                            width="720" height="1605" alt="녹화 진행 화면 — REC 경과 시간 표시와 저장 중지 버튼, 채널별 파형">
-                        <figcaption>녹화 중 화면 — REC 타이머와 [저장 중지] 버튼</figcaption>
+                            width="720" height="1605" alt="녹화 진행 화면 — REC 경과 시간 표시와 저장 중지 버튼, 그 아래 번호 3이 표시된 이벤트 마커 버튼, 송출 중인 LSL 카드, 1~3번 주황색 세로선이 표시된 채널별 파형">
+                        <figcaption>녹화 중 화면 — REC 타이머, [저장 중지] 버튼, [이벤트 마커] 버튼과 파형 위의 마커 표시</figcaption>
                     </figure>
 
                     <ol class="steps">
@@ -821,11 +821,20 @@
                         <li><span class="step-title">녹화 중 상태 확인</span>녹화 중에는 버튼이 <strong>[저장 중지]</strong>로 바뀌고, 상단에
                             <strong>REC 경과 시간(분:초)</strong>이 표시됩니다. 또한 상태 표시줄에 <strong>“데이터 기록 중”</strong> 알림이
                             나타납니다.</li>
+                        <li><span class="step-title">이벤트 마커 표시(선택)</span>기억해 둘 시점에 <strong>[이벤트 마커]</strong> 버튼을 누릅니다.</li>
                         <li><span class="step-title">녹화 종료</span><strong>[저장 중지]</strong> 버튼을 누르면 녹화가 종료되고 파일이 저장됩니다.</li>
                         <li><span class="step-title">저장 확인</span>저장된 파일은 스마트폰의 <code>다운로드 &gt; SignalWiz mobile</code> 폴더에서
                             확인할 수 있습니다. 앱의 <strong>[데이터 열람]</strong> 탭에서 바로 열어 볼 수도 있습니다.
                             (<a href="#s-viewer">5장 5) 데이터 열람</a> 참고)</li>
                     </ol>
+
+                    <h4 id="event-marker">이벤트 마커</h4>
+                    <ul>
+                        <li>마커 번호는 누른 순서대로 1, 2, 3 …으로 매겨지며, 녹화를 시작할 때마다 1부터 다시 셉니다.</li>
+                        <li>누른 시점은 파형에 번호가 달린 주황색 세로선으로 표시됩니다.</li>
+                        <li>누른 시점은 녹화 파일의 <code>EventMarker</code> 열에 기록됩니다. (<a href="#s10">5장 4) CSV 저장 파일 구조</a> 참고)</li>
+                        <li>손으로 누르는 표시이므로 반응 시간만큼 실제 시점과 차이가 날 수 있습니다.</li>
+                    </ul>
 
                     <div class="notice notice--info">
                         <span class="notice__icon" aria-hidden="true">📁</span>
@@ -893,7 +902,8 @@
                                 </tr>
                                 <tr>
                                     <th scope="row">넷째 줄(컬럼명)</th>
-                                    <td><code>Timestamp,Ch1,…,Ch8</code> — 선택한 채널만 순서대로 기록</td>
+                                    <td><code>Timestamp,SampleNumber,Ch1,…,Ch8,EventMarker</code> — 채널은 선택한 것만 순서대로 기록
+                                        (8채널을 모두 저장하면 11열)</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -911,13 +921,21 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><code>Timestamp</code></td>
+                                    <td><code style="white-space:nowrap;">Timestamp</code></td>
                                     <td>각 행을 기록한 시점의 스마트폰 시각 (<code>yyyy-MM-dd HH:mm:ss.SSS</code>, 밀리초 단위)</td>
                                 </tr>
                                 <tr>
-                                    <td><code>Ch1 … Ch8</code></td>
+                                    <td><code style="white-space:nowrap;">SampleNumber</code></td>
+                                    <td>기기가 샘플마다 붙이는 번호(0~255 반복). 번호가 건너뛰면 그 사이 샘플이 빠진 것입니다.</td>
+                                </tr>
+                                <tr>
+                                    <td><code style="white-space:nowrap;">Ch1 … Ch8</code></td>
                                     <td>선택한 채널의 EEG 값(µV, 필터 전 원신호). 원래 채널 번호가 유지됩니다. (예: CH1·CH3만 선택 시 컬럼은
                                         <code>Ch1,Ch3</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td><code style="white-space:nowrap;">EventMarker</code></td>
+                                    <td>이벤트 마커를 누른 순서(1, 2, 3 …). 나머지 행은 빈칸입니다.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -929,7 +947,7 @@
                             <caption class="sr-only">CSV 파일 예시</caption>
                             <tbody>
                                 <tr>
-                                    <td><code># Measurement Start At : 2026-12-18_16:15:41</code></td>
+                                    <td><code># Measurement Start At : 2026-12-28_09:58:18</code></td>
                                 </tr>
                                 <tr>
                                     <td><code># SampleRate(SPS) : 250</code></td>
@@ -938,10 +956,10 @@
                                     <td><code># SignalStage : RAW (no filter applied)</code></td>
                                 </tr>
                                 <tr>
-                                    <td><code>Timestamp,Ch1,Ch2,Ch3,Ch4,Ch5,Ch6</code></td>
+                                    <td><code>Timestamp,SampleNumber,Ch1,Ch2,Ch3,Ch4,Ch5,Ch6,Ch7,Ch8,EventMarker</code></td>
                                 </tr>
                                 <tr>
-                                    <td><code>2026-12-18 16:15:41.124,12.3,-4.1,7.8,…</code></td>
+                                    <td><code>2026-12-28 09:58:22.437,53,7093.348,6988.608,…,6990.1055,1</code></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -976,8 +994,8 @@
                         </figure>
                         <figure>
                             <img loading="lazy" decoding="async" class="app-shot" src="../../../assets/images/signalwiz-mobile/manual/10_viewer_waveform.webp"
-                                width="720" height="1605" alt="녹화 파일의 채널별 파형 — 위쪽에 전체 개요 줄, 아래에 Ch1~Ch3 파형">
-                            <figcaption>전체 개요 줄과 채널별 파형</figcaption>
+                                width="720" height="1605" alt="녹화 파일의 채널별 파형 — 위쪽에 전체 개요 줄, 아래에 Ch1~Ch3 파형. 시간축 위에 이벤트 마커 번호 1~3, 파형에 주황색 세로선이 표시됨">
+                            <figcaption>전체 개요 줄과 채널별 파형, 이벤트 마커 1~3번</figcaption>
                         </figure>
                     </div>
 
@@ -1004,6 +1022,7 @@
                         <li><strong>시간 폭</strong> — 한 화면에 표시할 시간 길이를 1s, 2s, 5s, 10s, 30s, 60s, 전체 중에서 고릅니다. 녹화 길이보다 긴
                             시간 폭 버튼은 표시되지 않습니다.</li>
                         <li><strong>전체 개요 줄</strong> — 녹화 전체를 한 줄로 줄여 보여 주며, 지금 보고 있는 위치가 상자로 표시됩니다.</li>
+                        <li><strong>이벤트 마커</strong> — 이벤트 마커를 남긴 녹화를 열면 파형에 주황색 세로선과 번호가 표시됩니다.</li>
                     </ul>
 
                     <div class="table-wrapper">
@@ -1129,6 +1148,7 @@
                         <li>LSL 송출 카드에는 스트림 이름, 채널 수, 샘플링 속도(실측값 포함)와 함께 <strong>보냄 · 누락 · 버림</strong> 개수가
                             표시됩니다.</li>
                         <li>LSL 송출은 녹화([저장 시작])와 별개로 켜고 끌 수 있으며, 두 기능을 함께 사용할 수도 있습니다.</li>
+                        <li>녹화 중에 누른 이벤트 마커는 녹화 파일에만 기록되며, LSL로는 전송되지 않습니다.</li>
                         <li>채널 설정에서 사용 채널을 바꾸면 송출되는 스트림의 채널 구성도 그에 맞게 바뀝니다.</li>
                     </ul>
 
@@ -1178,7 +1198,7 @@
                             </tr>
                             <tr>
                                 <th scope="row">분석 / 점검 기능</th>
-                                <td>전극 임피던스 측정(채널별 순차), 실시간 파형 표시, 녹화 데이터 열람(파형 · 스펙트럼 · 스펙트로그램)</td>
+                                <td>전극 임피던스 측정(채널별 순차), 실시간 파형 표시, 녹화 중 이벤트 마커, 녹화 데이터 열람(파형 · 스펙트럼 · 스펙트로그램)</td>
                             </tr>
                             <tr>
                                 <th scope="row">PC 연동</th>
@@ -1355,7 +1375,7 @@
     <footer class="doc-footer">
         <div class="doc-footer__inner">
             <div><strong>NEUROWIZTEK</strong> · SignalWiz 상세 제품 사용설명서</div>
-            <div>기술 지원: office@neurowiztek.com<br>최종 수정일: 2026-12-22<br>© 2026 NEUROWIZTEK. All rights reserved.</div>
+            <div>기술 지원: office@neurowiztek.com<br>최종 수정일: 2026-12-28<br>© 2026 NEUROWIZTEK. All rights reserved.</div>
             <div class="doc-footer__legal">
                 <a href="../../personalpolicy.html">개인정보 처리방침</a>
             </div>
